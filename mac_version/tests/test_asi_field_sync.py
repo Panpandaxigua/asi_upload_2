@@ -158,11 +158,14 @@ class AsiFieldSyncTests(unittest.TestCase):
             saved = json.loads(target.read_text(encoding="utf-8"))
 
         self.assertEqual(result["updated_groups"], 2)
-        self.assertEqual(saved["product_type"]["options"], ["Old Type", *catalog["product_type"]])
-        self.assertEqual(saved["material"]["options"], ["Old Material", *catalog["material"]])
+        # 接口返回非空的组以接口为准「替换」，旧值进 retired_options 留档。
+        self.assertEqual(saved["product_type"]["options"], catalog["product_type"])
+        self.assertEqual(saved["material"]["options"], catalog["material"])
         self.assertEqual(saved["product_type"]["excel_column"], "Product_Type")
         self.assertEqual(saved["imprint_location"]["options"], ["Back"])
         self.assertEqual(saved["validation_rules"], bundled["validation_rules"])
+        self.assertEqual(saved["retired_options"]["product_type"], ["Old Type"])
+        self.assertEqual(saved["retired_options"]["material"], ["Old Material"])
 
 
 if __name__ == "__main__":

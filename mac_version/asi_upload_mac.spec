@@ -16,6 +16,7 @@ _DATAS = [
     (str(_root / "asi-logo-1.jpg"), "."),
     (str(_root / "favicon.ico"), "."),
     (str(_root / "asi_options.json"), "."),
+    (str(_root / "asi_field_catalog.json"), "."),
 ]
 
 _DRISSIONPAGE_SUBS = collect_submodules("DrissionPage")
@@ -42,7 +43,9 @@ _HIDDEN = [
     "email.errors",
     "email.generator",
     "asi_bot",
+    "asi_api_fields",
     "asi_field_sync",
+    "asi_value_aliases",
     "tools",
     "license_manager",
     "product_flags",

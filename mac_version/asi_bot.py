@@ -1,4 +1,4 @@
-﻿"""
+"""
 ASI Product Upload - 核心自动化逻辑
 基于 DrissionPage 的浏览器自动化，适配 ASI 平台 (Knockout.js SPA)
 """
@@ -758,6 +758,55 @@ return (function () {
 
         logger.info("已打开 Add a New Product 页面")
 
+    @staticmethod
+    def _value_norm(value):
+        """比对用的归一化：小写、&→and、去掉非字母数字。"""
+        text = safe_str(value).strip().lower()
+        if not text:
+            return ""
+        text = text.replace("&", " and ")
+        return " ".join("".join(ch if ch.isalnum() else " " for ch in text).split())
+
+    def _match_product_type(self, options, wanted):
+        """在页面下拉的真实 option 里挑出产品类型。
+
+        ASI 改过文案（`Sports, Fitness, & Outdoors` → `Sports & Fitness`），
+        客户的老 Excel 里还是旧名，所以匹配顺序是：
+        原文精确 → 别名表换算后精确 → 互相包含 → 直接是 Code。
+        返回 (option_value, option_text, 匹配方式)，匹配不到返回 ("", "", "")。
+        """
+        from asi_value_aliases import resolve
+
+        target = safe_str(wanted).strip()
+        if not target:
+            return ("", "", "")
+        candidates = [o for o in (options or []) if safe_str(o.get("value"))]
+        if not candidates:
+            return ("", "", "")
+
+        target_norm = self._value_norm(target)
+        for opt in candidates:
+            if self._value_norm(opt.get("text")) == target_norm:
+                return (opt["value"], safe_str(opt.get("text")), "exact")
+
+        alias = resolve("product_type", target)
+        if alias:
+            alias_norm = self._value_norm(alias)
+            for opt in candidates:
+                if self._value_norm(opt.get("text")) == alias_norm:
+                    return (opt["value"], safe_str(opt.get("text")), f"alias({target}->{alias})")
+
+        for opt in candidates:
+            text_norm = self._value_norm(opt.get("text"))
+            if text_norm and (text_norm in target_norm or target_norm in text_norm):
+                return (opt["value"], safe_str(opt.get("text")), "contains")
+
+        for opt in candidates:
+            if safe_str(opt.get("value")).lower() == target.lower():
+                return (opt["value"], safe_str(opt.get("text")), "code")
+
+        return ("", "", "")
+
     def create_product(self, product_name, product_desc, product_type):
         """Create a new ASI product from the Add Product form."""
         logger.info(f"创建产品: {product_name[:60]}")
@@ -787,36 +836,51 @@ return (function () {
             setValue(name, arguments[0]);
             setValue(desc, arguments[1]);
 
-            var wanted = String(arguments[2] || '').trim();
-            var selected = '';
-            if (wanted) {
-                var sel = form.querySelector('select');
-                if (sel) {
-                    var options = Array.from(sel.options || []);
-                    var wantedLower = wanted.toLowerCase();
-                    var match = options.find(function(opt) {
-                        return (opt.textContent || '').trim().toLowerCase() === wantedLower;
-                    }) || options.find(function(opt) {
-                        var text = (opt.textContent || '').trim().toLowerCase();
-                        return text.indexOf(wantedLower) >= 0 || wantedLower.indexOf(text) >= 0;
-                    });
-                    if (match) {
-                        sel.value = match.value;
-                        selected = (match.textContent || '').trim();
-                        sel.dispatchEvent(new Event('change', {bubbles:true}));
-                        sel.dispatchEvent(new Event('blur', {bubbles:true}));
-                    }
-                }
+            var sel = form.querySelector('select');
+            var options = [];
+            if (sel) {
+                options = Array.from(sel.options || []).map(function(opt) {
+                    return {value: opt.value, text: (opt.textContent || '').trim()};
+                });
             }
-            return {ok:true, selectedType:selected, nameValue:name.value, descLength:(desc && desc.value || '').length};
-        """, product_name, product_desc, product_type)
+            return {
+                ok:true,
+                hasSelect: !!sel,
+                optionCount: options.length,
+                options: options,
+                nameValue: name.value,
+                descLength: (desc && desc.value || '').length
+            };
+        """, product_name, product_desc)
         if not form_state or not form_state.get("ok"):
             raise RuntimeError(f"Add Product 表单状态异常: {form_state}")
-        if product_type and not form_state.get("selectedType"):
-            logger.warning(f"  产品类型未匹配: {product_type}")
+
+        options = form_state.get("options") or []
+        picked_value, picked_text, how = self._match_product_type(options, product_type)
+        if not picked_value:
+            if product_type:
+                logger.warning(f"  产品类型未匹配: {product_type}")
+                sample = ", ".join(safe_str(o.get("text")) for o in options[:8] if safe_str(o.get("value")))
+                logger.warning(f"  页面当前可选项（前8个）: {sample}")
+            else:
+                logger.warning("  产品类型为空：Add a New Product 必须选产品类型，请填写 Product_Type 列。")
             return False
-        elif form_state.get("selectedType"):
-            logger.info(f"  产品类型已选择: {form_state.get('selectedType')}")
+
+        if picked_value:
+            applied = self.tab.run_js("""
+                var form = document.getElementById('addNewProduct');
+                var sel = form ? form.querySelector('select') : null;
+                if (!sel) { return {ok:false, reason:'no_select'}; }
+                sel.value = arguments[0];
+                sel.dispatchEvent(new Event('change', {bubbles:true}));
+                sel.dispatchEvent(new Event('blur', {bubbles:true}));
+                var opt = sel.options[sel.selectedIndex] || {};
+                return {ok: sel.value === arguments[0], value: sel.value, text: (opt.textContent || '').trim()};
+            """, picked_value)
+            if not applied or not applied.get("ok"):
+                logger.warning(f"  产品类型选中失败: {picked_value} -> {applied}")
+                return False
+            logger.info(f"  产品类型已选择: {picked_text}（{how}）")
 
         clicked = self.tab.run_js("""
             var form = document.getElementById('addNewProduct');

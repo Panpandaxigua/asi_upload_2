@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 ASI Product Upload - PySide6 client UI.
 """
@@ -1109,7 +1109,7 @@ class MainPanel(QWidget):
         self._save_current_settings()
         self.sync_asi_fields_btn.setEnabled(False)
         self.sync_asi_fields_btn.setText("正在读取 ASI…")
-        self.field_sync_status_label.setText("正在登录并读取 ASI 页面与 JS 字段定义…")
+        self.field_sync_status_label.setText("正在登录并通过 ASI 接口读取字段定义…")
         logger.info("开始从 ASI 自动更新选填字段（只读，不提交产品）。")
         self.field_sync_thread = threading.Thread(target=self._run_asi_field_sync_worker, daemon=True)
         self.field_sync_thread.start()
@@ -1118,7 +1118,12 @@ class MainPanel(QWidget):
         bot = None
         try:
             from asi_bot import AsiBot
-            from asi_field_sync import install_field_registry, install_live_options
+            from asi_api_fields import build_field_registry
+            from asi_field_sync import (
+                install_field_registry,
+                install_live_options,
+                install_value_aliases,
+            )
 
             bot = AsiBot(
                 asi_id=self.asi_id_entry.text().strip(),
@@ -1129,9 +1134,37 @@ class MainPanel(QWidget):
             bot.start_browser()
             if not bot.login():
                 raise RuntimeError("ASI 登录失败，请检查账号、密码或登录页面状态。")
-            capture = bot.collect_optional_field_registry()
+            # 优先读 ASI 的 HTTP 接口：criteria/lookup 才是权威字段定义，
+            # 页面 DOM 只反映 Knockout 当前画出来的部分。接口不可用时回退页面抓取，
+            # 保证接口改版不会让操作员失去字段缓存。
+            option_catalog = {}
+            code_map = {}
+            try:
+                capture = build_field_registry(bot)
+                option_catalog = capture.pop("_option_catalog", {}) or {}
+                code_map = option_catalog.pop("_code_map", {}) or {}
+                source_note = "ASI 接口"
+            except Exception as exc:
+                logger.warning(f"字段更新：接口读取失败，回退页面抓取：{exc}")
+                capture = bot.collect_optional_field_registry()
+                source_note = "页面抓取（接口不可用）"
             result = install_field_registry(capture, ASI_FIELD_REGISTRY_FILE)
-            catalog = bot.collect_live_option_catalog()
+            result["source_note"] = source_note
+            result["scan_mode"] = capture.get("scan_mode", "")
+            result["api_failures"] = len(capture.get("api_failures") or [])
+            alias_result = {"learned_values": 0, "learned_groups": {}}
+            if code_map:
+                try:
+                    alias_result = install_value_aliases(
+                        code_map,
+                        CONFIG_DIR / "asi_code_map.json",
+                        CONFIG_DIR / "asi_value_aliases.json",
+                    )
+                except Exception as exc:
+                    logger.warning(f"字段更新：别名学习失败（不影响本次更新）：{exc}")
+            result["learned_aliases"] = alias_result.get("learned_values", 0)
+            result["learned_alias_groups"] = alias_result.get("learned_groups") or {}
+            catalog = option_catalog or bot.collect_live_option_catalog()
             option_result = install_live_options(
                 catalog,
                 Path(__file__).parent / "asi_options.json",
@@ -1336,14 +1369,53 @@ class MainPanel(QWidget):
             changed = payload.get("changed", 0)
             option_groups = payload.get("updated_groups", 0)
             option_values = payload.get("updated_values", 0)
+            source_note = payload.get("source_note", "")
+            mode = payload.get("scan_mode", "")
+            new_codes = payload.get("new_criteria_codes") or []
+            catalogued_codes = payload.get("catalogued_criteria_codes") or []
+            retired_codes = payload.get("retired_criteria_codes") or []
+            retired_counts = payload.get("retired_counts") or {}
+            retired_values = payload.get("retired_values", 0)
             message = (
                 f"已读取 {total} 个动态字段：新增 {added}，删除 {removed}，变化 {changed}；"
                 f"并从 ASI 更新 {option_groups} 类、共 {option_values} 个候选值。"
             )
-            self.field_sync_status_label.setText(message)
+            if source_note:
+                message += f"\n字段来源：{source_note}" + (f"（{mode}）" if mode else "")
+            if new_codes:
+                message += "\nASI 新增字段：" + "、".join(new_codes)
+            if catalogued_codes:
+                message += "\n目录补全字段：" + "、".join(catalogued_codes)
+            if retired_codes:
+                message += "\nASI 已下线字段：" + "、".join(retired_codes)
+            if retired_values:
+                preview = "、".join(
+                    f"{group}（{count}）" for group, count in list(retired_counts.items())[:6]
+                )
+                message += (
+                    f"\n已清理 {retired_values} 个 ASI 不再接受的旧候选值：{preview}"
+                    + (" 等" if len(retired_counts) > 6 else "")
+                )
+            learned = payload.get("learned_aliases", 0)
+            if learned:
+                groups = payload.get("learned_alias_groups") or {}
+                preview = "、".join(f"{group}（{count}）" for group, count in list(groups.items())[:4])
+                message += f"\n已自动记住 {learned} 条改名对照：{preview}"
+            details = payload.get("change_details") or {}
+            changed_items = details.get("changed") or []
+            if changed_items:
+                preview = []
+                for item in changed_items[:5]:
+                    fields = "、".join(item.get("changes", {}).keys())
+                    preview.append(f"{item.get('key')}（{fields}）")
+                message += "\n变化明细：" + "；".join(preview)
+                if len(changed_items) > 5:
+                    message += f" 等 {len(changed_items)} 项"
+            self.field_sync_status_label.setText(message.splitlines()[0])
             self.sync_asi_fields_btn.setText("自动更新选填字段")
             self.sync_asi_fields_btn.setEnabled(True)
-            logger.info(message)
+            for line in message.splitlines():
+                logger.info(line)
             QMessageBox.information(self, "字段更新完成", message)
             return
         if stage == "field_sync_error":

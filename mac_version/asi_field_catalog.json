@@ -1,0 +1,4089 @@
+{
+  "schema_version": 1,
+  "source": "asi_api_version/docs/ASI_字段上传能力对照表.json + runs/lookup/criteria_list.json",
+  "modules": {
+    "basic_details": "Basic Details 基础信息",
+    "attributes": "Attributes 产品属性",
+    "imprint": "Imprinting 印刷定制",
+    "pricing": "Pricing 价格",
+    "media": "Media 图片与视频",
+    "sku": "SKU 属性组合编号",
+    "availability": "Availability 可订购组合",
+    "summary": "Summary 汇总与操作"
+  },
+  "field_count": 170,
+  "criteria_count": 51,
+  "criteria_type_modules": {
+    "SIZE": "attributes",
+    "COLR": "attributes",
+    "MTRL": "attributes",
+    "SHAP": "attributes",
+    "IMPR": "imprint",
+    "PRTM": "imprint",
+    "IMSZ": "imprint",
+    "IMMD": "imprint",
+    "LMIN": "pricing",
+    "SHIP": "basic_details",
+    "PROD": "basic_details",
+    "ORGN": "basic_details",
+    "THEM": "basic_details",
+    "TDNM": "basic_details",
+    "FOBP": "basic_details",
+    "SIND": "basic_details",
+    "EVEN": "basic_details"
+  },
+  "fields": [
+    {
+      "key": "basic_details:Name",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Name 产品名称",
+      "labels": [
+        "Product Name 产品名称"
+      ],
+      "api_path": "Name",
+      "api_paths": [
+        "Name"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F001"
+      ]
+    },
+    {
+      "key": "basic_details:AsiProdNo",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Number 产品编号",
+      "labels": [
+        "Product Number 产品编号"
+      ],
+      "api_path": "AsiProdNo",
+      "api_paths": [
+        "AsiProdNo"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F002"
+      ]
+    },
+    {
+      "key": "basic_details:ProductTypeCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Type 产品类型",
+      "labels": [
+        "Product Type 产品类型"
+      ],
+      "api_path": "ProductTypeCode",
+      "api_paths": [
+        "ProductTypeCode"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F003"
+      ],
+      "dict_name": "product_type"
+    },
+    {
+      "key": "basic_details:Description",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Full Description 完整描述",
+      "labels": [
+        "Full Description 完整描述"
+      ],
+      "api_path": "Description",
+      "api_paths": [
+        "Description"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F004"
+      ]
+    },
+    {
+      "key": "basic_details:Summary",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Summary Description 简短描述",
+      "labels": [
+        "Summary Description 简短描述"
+      ],
+      "api_path": "Summary",
+      "api_paths": [
+        "Summary"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；规则范围待补",
+      "row_ids": [
+        "F005"
+      ]
+    },
+    {
+      "key": "basic_details:ProductUrl",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product URL 产品链接",
+      "labels": [
+        "Product URL 产品链接"
+      ],
+      "api_path": "ProductUrl",
+      "api_paths": [
+        "ProductUrl"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；URL及长度检查",
+      "row_ids": [
+        "F006"
+      ]
+    },
+    {
+      "key": "basic_details:UpcCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "UPC",
+      "labels": [
+        "UPC"
+      ],
+      "api_path": "UpcCode",
+      "api_paths": [
+        "UpcCode"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；保留前导0",
+      "row_ids": [
+        "F007"
+      ]
+    },
+    {
+      "key": "basic_details:ExternalProductId",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "External Product Id 外部编号",
+      "labels": [
+        "External Product Id 外部编号"
+      ],
+      "api_path": "ExternalProductId",
+      "api_paths": [
+        "ExternalProductId"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F008"
+      ]
+    },
+    {
+      "key": "basic_details:ProductLevelSku",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product-level SKU 产品级SKU",
+      "labels": [
+        "Product-level SKU 产品级SKU"
+      ],
+      "api_path": "ProductLevelSku",
+      "api_paths": [
+        "ProductLevelSku"
+      ],
+      "kind": "scalar",
+      "integration": "已接入商品级SKU；组合SKU仍未接入",
+      "row_ids": [
+        "F009"
+      ]
+    },
+    {
+      "key": "basic_details:ProductMarketSegments[].MarketSegmentCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Countries this Product ships to 销售市场",
+      "labels": [
+        "Countries this Product ships to 销售市场"
+      ],
+      "api_path": "ProductMarketSegments[].MarketSegmentCode",
+      "api_paths": [
+        "ProductMarketSegments[].MarketSegmentCode"
+      ],
+      "kind": "scalar",
+      "integration": "未接入；关键词代码当前固定USAALL",
+      "row_ids": [
+        "F010"
+      ],
+      "dict_name": "market_segment"
+    },
+    {
+      "key": "basic_details:VisibleForAllUsersFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Distributor Only View / Private 可见性",
+      "labels": [
+        "Distributor Only View / Private 可见性"
+      ],
+      "api_path": "VisibleForAllUsersFlag",
+      "api_paths": [
+        "VisibleForAllUsersFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F011"
+      ]
+    },
+    {
+      "key": "basic_details:NewProductFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "New Product 新品",
+      "labels": [
+        "New Product 新品"
+      ],
+      "api_path": "NewProductFlag",
+      "api_paths": [
+        "NewProductFlag"
+      ],
+      "kind": "boolean",
+      "integration": "已接入明确Yes/No；到期日期仍未接入",
+      "row_ids": [
+        "F012"
+      ]
+    },
+    {
+      "key": "basic_details:NewProductExpirationDate",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "New Product Expiration 新品到期",
+      "labels": [
+        "New Product Expiration 新品到期"
+      ],
+      "api_path": "NewProductExpirationDate",
+      "api_paths": [
+        "NewProductExpirationDate"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F013"
+      ]
+    },
+    {
+      "key": "basic_details:SEOFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "SEO",
+      "labels": [
+        "SEO"
+      ],
+      "api_path": "SEOFlag",
+      "api_paths": [
+        "SEOFlag"
+      ],
+      "kind": "boolean",
+      "integration": "当前账号实测保存后未返回SEOFlag；软件阻断上传",
+      "row_ids": [
+        "F014"
+      ]
+    },
+    {
+      "key": "basic_details:CloseOutFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Close Out 清仓",
+      "labels": [
+        "Close Out 清仓"
+      ],
+      "api_path": "CloseOutFlag",
+      "api_paths": [
+        "CloseOutFlag"
+      ],
+      "kind": "boolean",
+      "integration": "已接入商品级明确Yes/No；SKU级仍未接入",
+      "row_ids": [
+        "F015"
+      ]
+    },
+    {
+      "key": "basic_details:与 PriceConfirmationDate 联动",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Confirmed 产品确认开关",
+      "labels": [
+        "Product Confirmed 产品确认开关"
+      ],
+      "api_path": "与 PriceConfirmationDate 联动",
+      "api_paths": [
+        "与 PriceConfirmationDate 联动"
+      ],
+      "kind": "scalar",
+      "integration": "未接入独立开关",
+      "row_ids": [
+        "F016"
+      ]
+    },
+    {
+      "key": "basic_details:PriceConfirmationDate",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Confirmed Through 确认有效日期",
+      "labels": [
+        "Confirmed Through 确认有效日期"
+      ],
+      "api_path": "PriceConfirmationDate",
+      "api_paths": [
+        "PriceConfirmationDate"
+      ],
+      "kind": "scalar",
+      "integration": "已接入日期；清除/上限预检待补",
+      "row_ids": [
+        "F017"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedProductCategories[].Code",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Categories 分类选择",
+      "labels": [
+        "Categories 分类选择"
+      ],
+      "api_path": "SelectedProductCategories[].Code",
+      "api_paths": [
+        "SelectedProductCategories[].Code"
+      ],
+      "kind": "categories",
+      "integration": "已接入；治理规则未全接入",
+      "row_ids": [
+        "F018"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedProductCategories[].IsPrimary / CategoryType / IsGeneral",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Category 主分类及分类类型",
+      "labels": [
+        "Category 主分类及分类类型"
+      ],
+      "api_path": "SelectedProductCategories[].IsPrimary / CategoryType / IsGeneral",
+      "api_paths": [
+        "SelectedProductCategories[].IsPrimary / CategoryType / IsGeneral"
+      ],
+      "kind": "categories",
+      "integration": "部分：首项主分类、EXTR及IsGeneral=false固定",
+      "row_ids": [
+        "F019"
+      ]
+    },
+    {
+      "key": "basic_details:ProductKeywords[].Value / TypeCode / MarketSegmentCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Keywords 关键词",
+      "labels": [
+        "Keywords 关键词"
+      ],
+      "api_path": "ProductKeywords[].Value / TypeCode / MarketSegmentCode",
+      "api_paths": [
+        "ProductKeywords[].Value / TypeCode / MarketSegmentCode"
+      ],
+      "kind": "keywords",
+      "integration": "已接入基础多值；动态限制待补",
+      "row_ids": [
+        "F020"
+      ],
+      "dict_name": "market_segment"
+    },
+    {
+      "key": "basic_details:THEM",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Theme 主题",
+      "labels": [
+        "Theme 主题"
+      ],
+      "api_path": "CS(THEM).V[].Value + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(THEM).V[].Value + CV[].SetCodeValueId"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础多选",
+      "row_ids": [
+        "F021"
+      ],
+      "code": "THEM"
+    },
+    {
+      "key": "basic_details:ORGN",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Manufactured In 原产地",
+      "labels": [
+        "Manufactured In 原产地"
+      ],
+      "api_path": "CS(ORGN).V[]",
+      "api_paths": [
+        "CS(ORGN).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准原产地字典",
+      "row_ids": [
+        "F022"
+      ],
+      "code": "ORGN"
+    },
+    {
+      "key": "basic_details:ManufacturedInCanadaCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Made in Canada 加拿大制造标记",
+      "labels": [
+        "Made in Canada 加拿大制造标记"
+      ],
+      "api_path": "ManufacturedInCanadaCode",
+      "api_paths": [
+        "ManufacturedInCanadaCode"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F023"
+      ]
+    },
+    {
+      "key": "basic_details:ASMB",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Assembled In 组装地",
+      "labels": [
+        "Assembled In 组装地"
+      ],
+      "api_path": "CS(ASMB).V[]",
+      "api_paths": [
+        "CS(ASMB).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "已接入国家字典",
+      "row_ids": [
+        "F024"
+      ],
+      "code": "ASMB"
+    },
+    {
+      "key": "basic_details:DECR",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Decorated In 装饰加工地",
+      "labels": [
+        "Decorated In 装饰加工地"
+      ],
+      "api_path": "CS(DECR).V[]",
+      "api_paths": [
+        "CS(DECR).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "已接入国家字典",
+      "row_ids": [
+        "F025"
+      ],
+      "code": "DECR"
+    },
+    {
+      "key": "basic_details:TaxCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Tax Information 税务信息",
+      "labels": [
+        "Tax Information 税务信息"
+      ],
+      "api_path": "TaxCode",
+      "api_paths": [
+        "TaxCode"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F026"
+      ],
+      "dict_name": "tax_code"
+    },
+    {
+      "key": "basic_details:FOBP",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "FOB Points 起运点",
+      "labels": [
+        "FOB Points 起运点"
+      ],
+      "api_path": "CS(FOBP).V[]",
+      "api_paths": [
+        "CS(FOBP).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F027"
+      ],
+      "code": "FOBP"
+    },
+    {
+      "key": "basic_details:WHOS",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Warehouses 仓库选择",
+      "labels": [
+        "Warehouses 仓库选择"
+      ],
+      "api_path": "CS(WHOS).V[]",
+      "api_paths": [
+        "CS(WHOS).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F028"
+      ],
+      "code": "WHOS"
+    },
+    {
+      "key": "basic_details:SHES",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Shipping Estimate 装箱数量 / Shipping Estimate 包装单位 / Shipping Estimate Other 自定义包装单位",
+      "labels": [
+        "Shipping Estimate 装箱数量",
+        "Shipping Estimate 包装单位",
+        "Shipping Estimate Other 自定义包装单位"
+      ],
+      "api_path": "CS(SHES).V[].Value[].UnitValue",
+      "api_paths": [
+        "CS(SHES).V[].Value[].UnitValue",
+        "CS(SHES).V[].Value[].UnitOfMeasureCode",
+        "CS(SHES).V[].CriteriaValueDetail"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础测量",
+      "row_ids": [
+        "F029",
+        "F030",
+        "F031"
+      ],
+      "code": "SHES"
+    },
+    {
+      "key": "basic_details:SDIM",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Shipping Dimensions 长度数值 / Shipping Dimensions 长度单位 / Shipping Dimensions 宽度数值",
+      "labels": [
+        "Shipping Dimensions 长度数值",
+        "Shipping Dimensions 长度单位",
+        "Shipping Dimensions 宽度数值",
+        "Shipping Dimensions 宽度单位",
+        "Shipping Dimensions 高度数值",
+        "Shipping Dimensions 高度单位"
+      ],
+      "api_path": "CS(SDIM).V[].Value[Length].UnitValue",
+      "api_paths": [
+        "CS(SDIM).V[].Value[Length].UnitValue",
+        "CS(SDIM).V[].Value[Length].UnitOfMeasureCode",
+        "CS(SDIM).V[].Value[Width].UnitValue",
+        "CS(SDIM).V[].Value[Width].UnitOfMeasureCode",
+        "CS(SDIM).V[].Value[Height].UnitValue",
+        "CS(SDIM).V[].Value[Height].UnitOfMeasureCode"
+      ],
+      "kind": "criteria",
+      "integration": "已接入；分数输入等需补验",
+      "row_ids": [
+        "F032",
+        "F033",
+        "F034",
+        "F035",
+        "F036",
+        "F037"
+      ],
+      "code": "SDIM"
+    },
+    {
+      "key": "basic_details:SHWT",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Shipping Weight 运输重量数值 / Shipping Weight 运输重量单位",
+      "labels": [
+        "Shipping Weight 运输重量数值",
+        "Shipping Weight 运输重量单位"
+      ],
+      "api_path": "CS(SHWT).V[].Value[].UnitValue",
+      "api_paths": [
+        "CS(SHWT).V[].Value[].UnitValue",
+        "CS(SHWT).V[].Value[].UnitOfMeasureCode"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础测量",
+      "row_ids": [
+        "F038",
+        "F039"
+      ],
+      "code": "SHWT"
+    },
+    {
+      "key": "basic_details:ShipperBillsByCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Shipper Bills by 按重量/尺寸计费",
+      "labels": [
+        "Shipper Bills by 按重量/尺寸计费"
+      ],
+      "api_path": "ShipperBillsByCode",
+      "api_paths": [
+        "ShipperBillsByCode"
+      ],
+      "kind": "scalar",
+      "integration": "未接入；仅Free Shipping支持",
+      "row_ids": [
+        "F040"
+      ],
+      "dict_name": "shipper_bills"
+    },
+    {
+      "key": "basic_details:FreeShipping",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Free Shipping 免运费",
+      "labels": [
+        "Free Shipping 免运费"
+      ],
+      "api_path": "FreeShipping",
+      "api_paths": [
+        "FreeShipping"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F041"
+      ]
+    },
+    {
+      "key": "basic_details:PCKG",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Item Packaging 标准包装 / Item Packaging 自定义包装",
+      "labels": [
+        "Item Packaging 标准包装",
+        "Item Packaging 自定义包装"
+      ],
+      "api_path": "CS(PCKG).V[].Value + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(PCKG).V[].Value + CV[].SetCodeValueId",
+        "CS(PCKG)自定义值，子结构待验证"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准多选",
+      "row_ids": [
+        "F042",
+        "F043"
+      ],
+      "code": "PCKG"
+    },
+    {
+      "key": "basic_details:IsShippableInPlainBox",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Plain Box 素箱",
+      "labels": [
+        "Plain Box 素箱"
+      ],
+      "api_path": "IsShippableInPlainBox",
+      "api_paths": [
+        "IsShippableInPlainBox"
+      ],
+      "kind": "scalar",
+      "integration": "已接入boolean",
+      "row_ids": [
+        "F044"
+      ]
+    },
+    {
+      "key": "basic_details:AddtionalShippingInfo",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Additional Shipping Information",
+      "labels": [
+        "Additional Shipping Information"
+      ],
+      "api_path": "AddtionalShippingInfo",
+      "api_paths": [
+        "AddtionalShippingInfo"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；旧模板字段键已兼容",
+      "row_ids": [
+        "F045"
+      ]
+    },
+    {
+      "key": "basic_details:CARR",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Carrier Information 承运商及子表单 / Carrier Code 承运商代码",
+      "labels": [
+        "Carrier Information 承运商及子表单",
+        "Carrier Code 承运商代码"
+      ],
+      "api_path": "CS(CARR).V[].Value + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(CARR).V[].Value + CV[].SetCodeValueId",
+        "CS(CARR).V[].CustomValueCode"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F046",
+        "F197"
+      ],
+      "code": "CARR"
+    },
+    {
+      "key": "basic_details:SHOP",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Delivery Options 配送选项",
+      "labels": [
+        "Delivery Options 配送选项"
+      ],
+      "api_path": "CS(SHOP).V[]",
+      "api_paths": [
+        "CS(SHOP).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F047"
+      ],
+      "code": "SHOP"
+    },
+    {
+      "key": "basic_details:AssembledFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Item Assembled 是否组装",
+      "labels": [
+        "Item Assembled 是否组装"
+      ],
+      "api_path": "AssembledFlag",
+      "api_paths": [
+        "AssembledFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F048"
+      ]
+    },
+    {
+      "key": "basic_details:PROP",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Options 类型 / Product Options 名称 / Product Options Values",
+      "labels": [
+        "Product Options 类型",
+        "Product Options 名称",
+        "Product Options Values",
+        "Product Options Required for order",
+        "Product Options Can only order one",
+        "Product Options Additional Information"
+      ],
+      "api_path": "CS(PROP) / CriteriaCode",
+      "api_paths": [
+        "CS(PROP) / CriteriaCode",
+        "CS(PROP)组描述候选",
+        "CS(PROP).V[]",
+        "CS(PROP).IsRequiredForOrder",
+        "CS(PROP).IsMultipleChoiceAllowed",
+        "CS(PROP)描述字段待确认"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F049",
+        "F050",
+        "F051",
+        "F052",
+        "F053",
+        "F054"
+      ],
+      "code": "PROP"
+    },
+    {
+      "key": "basic_details:SelectedLineNames[]",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Line Names 产品线",
+      "labels": [
+        "Line Names 产品线"
+      ],
+      "api_path": "SelectedLineNames[]",
+      "api_paths": [
+        "SelectedLineNames[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F055"
+      ]
+    },
+    {
+      "key": "basic_details:TDNM",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Brand Names 品牌",
+      "labels": [
+        "Brand Names 品牌"
+      ],
+      "api_path": "CS(TDNM).V[]",
+      "api_paths": [
+        "CS(TDNM).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F056"
+      ],
+      "code": "TDNM"
+    },
+    {
+      "key": "basic_details:SelectedComplianceCerts[].ComplianceCertId",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Certifications 标准认证",
+      "labels": [
+        "Certifications 标准认证"
+      ],
+      "api_path": "SelectedComplianceCerts[].ComplianceCertId",
+      "api_paths": [
+        "SelectedComplianceCerts[].ComplianceCertId"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F057"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedComplianceCerts[].Description",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Compliance 自定义认证说明",
+      "labels": [
+        "Compliance 自定义认证说明"
+      ],
+      "api_path": "SelectedComplianceCerts[].Description",
+      "api_paths": [
+        "SelectedComplianceCerts[].Description"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F058"
+      ]
+    },
+    {
+      "key": "basic_details:ProductDataSheet.{ID,ProductId,CompanyId,Url}",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Data Sheet",
+      "labels": [
+        "Product Data Sheet"
+      ],
+      "api_path": "ProductDataSheet.{ID,ProductId,CompanyId,Url}",
+      "api_paths": [
+        "ProductDataSheet.{ID,ProductId,CompanyId,Url}"
+      ],
+      "kind": "scalar",
+      "integration": "已接入URL对象；URL及长度检查",
+      "row_ids": [
+        "F059"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedSafetyWarnings[]",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Safety 安全警告",
+      "labels": [
+        "Safety 安全警告"
+      ],
+      "api_path": "SelectedSafetyWarnings[]",
+      "api_paths": [
+        "SelectedSafetyWarnings[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F060"
+      ]
+    },
+    {
+      "key": "basic_details:HazmatFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Hazardous Material 危险品",
+      "labels": [
+        "Hazardous Material 危险品"
+      ],
+      "api_path": "HazmatFlag",
+      "api_paths": [
+        "HazmatFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F061"
+      ]
+    },
+    {
+      "key": "basic_details:ProductEcoCertifications[]",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Eco Certifications 环保证书",
+      "labels": [
+        "Eco Certifications 环保证书"
+      ],
+      "api_path": "ProductEcoCertifications[]",
+      "api_paths": [
+        "ProductEcoCertifications[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F062"
+      ]
+    },
+    {
+      "key": "basic_details:Prop65Flag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Prop65 适用性",
+      "labels": [
+        "Prop65 适用性"
+      ],
+      "api_path": "Prop65Flag",
+      "api_paths": [
+        "Prop65Flag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入客户填写；新建当前固定N",
+      "row_ids": [
+        "F063"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedSafetyWarnings的警告对象",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Prop65 Warning Type 警告类型",
+      "labels": [
+        "Prop65 Warning Type 警告类型"
+      ],
+      "api_path": "SelectedSafetyWarnings的警告对象",
+      "api_paths": [
+        "SelectedSafetyWarnings的警告对象"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F064"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedSafetyWarnings相关化学物质对象",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Prop65 Chemicals 化学物质",
+      "labels": [
+        "Prop65 Chemicals 化学物质"
+      ],
+      "api_path": "SelectedSafetyWarnings相关化学物质对象",
+      "api_paths": [
+        "SelectedSafetyWarnings相关化学物质对象"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F065"
+      ]
+    },
+    {
+      "key": "basic_details:SelectedSafetyWarnings内自定义文字",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Prop65 Custom Warning 自定义警告",
+      "labels": [
+        "Prop65 Custom Warning 自定义警告"
+      ],
+      "api_path": "SelectedSafetyWarnings内自定义文字",
+      "api_paths": [
+        "SelectedSafetyWarnings内自定义文字"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F066"
+      ]
+    },
+    {
+      "key": "basic_details:Prop65AdditionalInfo",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Prop65 Additional Information",
+      "labels": [
+        "Prop65 Additional Information"
+      ],
+      "api_path": "Prop65AdditionalInfo",
+      "api_paths": [
+        "Prop65AdditionalInfo"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F067"
+      ]
+    },
+    {
+      "key": "basic_details:WARR",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Warranty 质保选项 / Warranty 说明及Other名称",
+      "labels": [
+        "Warranty 质保选项",
+        "Warranty 说明及Other名称"
+      ],
+      "api_path": "CS(WARR).V[]",
+      "api_paths": [
+        "CS(WARR).V[]",
+        "CS(WARR)值说明/自定义值"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F068",
+        "F069"
+      ],
+      "code": "WARR"
+    },
+    {
+      "key": "basic_details:BTRY",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Battery 电池选项 / Battery 说明及Other名称",
+      "labels": [
+        "Battery 电池选项",
+        "Battery 说明及Other名称"
+      ],
+      "api_path": "CS(BTRY).V[]",
+      "api_paths": [
+        "CS(BTRY).V[]",
+        "CS(BTRY)值说明/自定义值"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F070",
+        "F071"
+      ],
+      "code": "BTRY"
+    },
+    {
+      "key": "basic_details:Disclaimer",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Disclaimer 免责声明",
+      "labels": [
+        "Disclaimer 免责声明"
+      ],
+      "api_path": "Disclaimer",
+      "api_paths": [
+        "Disclaimer"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；长度检查",
+      "row_ids": [
+        "F072"
+      ]
+    },
+    {
+      "key": "basic_details:AdditionalInfo",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Additional Product Information",
+      "labels": [
+        "Additional Product Information"
+      ],
+      "api_path": "AdditionalInfo",
+      "api_paths": [
+        "AdditionalInfo"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F073"
+      ]
+    },
+    {
+      "key": "basic_details:DistributorComments",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Distributor Only Comments",
+      "labels": [
+        "Distributor Only Comments"
+      ],
+      "api_path": "DistributorComments",
+      "api_paths": [
+        "DistributorComments"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；旧模板字段键已兼容",
+      "row_ids": [
+        "F074"
+      ]
+    },
+    {
+      "key": "basic_details:ProductAlternateDescriptions[]",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Primary Alternate Description / Secondary Alternate Description",
+      "labels": [
+        "Primary Alternate Description",
+        "Secondary Alternate Description"
+      ],
+      "api_path": "ProductAlternateDescriptions[]",
+      "api_paths": [
+        "ProductAlternateDescriptions[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F075",
+        "F076"
+      ]
+    },
+    {
+      "key": "basic_details:CBDFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "CBD相关标记",
+      "labels": [
+        "CBD相关标记"
+      ],
+      "api_path": "CBDFlag",
+      "api_paths": [
+        "CBDFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F077"
+      ]
+    },
+    {
+      "key": "basic_details:SupplierContactFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Supplier Contact 标记",
+      "labels": [
+        "Supplier Contact 标记"
+      ],
+      "api_path": "SupplierContactFlag",
+      "api_paths": [
+        "SupplierContactFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F078"
+      ]
+    },
+    {
+      "key": "basic_details:IsCustomProduct",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Custom Product 标记",
+      "labels": [
+        "Custom Product 标记"
+      ],
+      "api_path": "IsCustomProduct",
+      "api_paths": [
+        "IsCustomProduct"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F079"
+      ]
+    },
+    {
+      "key": "basic_details:ProductLockedFlag",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "Product Locked 锁定状态",
+      "labels": [
+        "Product Locked 锁定状态"
+      ],
+      "api_path": "ProductLockedFlag",
+      "api_paths": [
+        "ProductLockedFlag"
+      ],
+      "kind": "boolean",
+      "integration": "状态未完整接入",
+      "row_ids": [
+        "F080"
+      ]
+    },
+    {
+      "key": "basic_details:ECommerceCode / IndustryCode",
+      "module": "basic_details",
+      "module_label": "Basic Details 基础信息",
+      "label": "ECommerce / Industry 网站模型字段",
+      "labels": [
+        "ECommerce / Industry 网站模型字段"
+      ],
+      "api_path": "ECommerceCode / IndustryCode",
+      "api_paths": [
+        "ECommerceCode / IndustryCode"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F081"
+      ]
+    },
+    {
+      "key": "attributes:PRCL",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Product Colors 标准颜色 / Color Display Name 颜色显示名称 / Combined Colors 组合颜色",
+      "labels": [
+        "Product Colors 标准颜色",
+        "Color Display Name 颜色显示名称",
+        "Combined Colors 组合颜色"
+      ],
+      "api_path": "CS(PRCL).V[] + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(PRCL).V[] + CV[].SetCodeValueId",
+        "CS(PRCL).V[].Value / FormatValue",
+        "CS(PRCL)颜色组合子值待确认"
+      ],
+      "kind": "criteria",
+      "integration": "已接入；修正COLR家族字典；基础色按网站默认色调",
+      "row_ids": [
+        "F082",
+        "F083",
+        "F084"
+      ],
+      "code": "PRCL"
+    },
+    {
+      "key": "attributes:选择对应CS代码",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Default Size Type 尺寸类型",
+      "labels": [
+        "Default Size Type 尺寸类型"
+      ],
+      "api_path": "选择对应CS代码",
+      "api_paths": [
+        "选择对应CS代码"
+      ],
+      "kind": "scalar",
+      "integration": "部分：Dimension/Volume/Capacity",
+      "row_ids": [
+        "F085"
+      ]
+    },
+    {
+      "key": "attributes:DIMS",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Dimension 维度名称 / Dimension 维度数值 / Dimension 维度单位",
+      "labels": [
+        "Dimension 维度名称",
+        "Dimension 维度数值",
+        "Dimension 维度单位"
+      ],
+      "api_path": "CS(DIMS).V[].Value[].CriteriaAttributeId",
+      "api_paths": [
+        "CS(DIMS).V[].Value[].CriteriaAttributeId",
+        "CS(DIMS).V[].Value[].UnitValue",
+        "CS(DIMS).V[].Value[].UnitOfMeasureCode"
+      ],
+      "kind": "criteria",
+      "integration": "部分：动态查ID；完整维度未逐一测试",
+      "row_ids": [
+        "F086",
+        "F087",
+        "F088"
+      ],
+      "code": "DIMS"
+    },
+    {
+      "key": "attributes:SVWT",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Volume 体积数值/单位 / Size Weight 尺寸重量分支",
+      "labels": [
+        "Volume 体积数值/单位",
+        "Size Weight 尺寸重量分支"
+      ],
+      "api_path": "CS(SVWT).V[].Value[].{CriteriaAttributeId,UnitValue,UnitOfMeasureCode}",
+      "api_paths": [
+        "CS(SVWT).V[].Value[].{CriteriaAttributeId,UnitValue,UnitOfMeasureCode}",
+        "CS(SVWT)的Weight属性"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础测量",
+      "row_ids": [
+        "F089",
+        "F198"
+      ],
+      "code": "SVWT"
+    },
+    {
+      "key": "attributes:CAPS",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Capacity 容量数值/单位",
+      "labels": [
+        "Capacity 容量数值/单位"
+      ],
+      "api_path": "CS(CAPS).V[].Value[].{CriteriaAttributeId,UnitValue,UnitOfMeasureCode}",
+      "api_paths": [
+        "CS(CAPS).V[].Value[].{CriteriaAttributeId,UnitValue,UnitOfMeasureCode}"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础测量",
+      "row_ids": [
+        "F090"
+      ],
+      "code": "CAPS"
+    },
+    {
+      "key": "attributes:SABR",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Bra Sizes 文胸尺码",
+      "labels": [
+        "Apparel Bra Sizes 文胸尺码"
+      ],
+      "api_path": "CS(SABR).V[]",
+      "api_paths": [
+        "CS(SABR).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F091"
+      ],
+      "code": "SABR"
+    },
+    {
+      "key": "attributes:SANS",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Neck/Sleeve 领围袖长",
+      "labels": [
+        "Apparel Neck/Sleeve 领围袖长"
+      ],
+      "api_path": "CS(SANS).V[]",
+      "api_paths": [
+        "CS(SANS).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F092"
+      ],
+      "code": "SANS"
+    },
+    {
+      "key": "attributes:SAHU",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Hosiery/Uniform 袜类制服",
+      "labels": [
+        "Apparel Hosiery/Uniform 袜类制服"
+      ],
+      "api_path": "CS(SAHU).V[]",
+      "api_paths": [
+        "CS(SAHU).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F093"
+      ],
+      "code": "SAHU"
+    },
+    {
+      "key": "attributes:SAIT",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Infant/Toddler 婴幼儿",
+      "labels": [
+        "Apparel Infant/Toddler 婴幼儿"
+      ],
+      "api_path": "CS(SAIT).V[]",
+      "api_paths": [
+        "CS(SAIT).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F094"
+      ],
+      "code": "SAIT"
+    },
+    {
+      "key": "attributes:SAWI",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Waist/Inseam 腰围内缝",
+      "labels": [
+        "Apparel Waist/Inseam 腰围内缝"
+      ],
+      "api_path": "CS(SAWI).V[]",
+      "api_paths": [
+        "CS(SAWI).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F095"
+      ],
+      "code": "SAWI"
+    },
+    {
+      "key": "attributes:BOYS",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Boys 男童",
+      "labels": [
+        "Apparel Boys 男童"
+      ],
+      "api_path": "CS(BOYS).V[]",
+      "api_paths": [
+        "CS(BOYS).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F096"
+      ],
+      "code": "BOYS"
+    },
+    {
+      "key": "attributes:GIRL",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Girls 女童",
+      "labels": [
+        "Apparel Girls 女童"
+      ],
+      "api_path": "CS(GIRL).V[]",
+      "api_paths": [
+        "CS(GIRL).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F097"
+      ],
+      "code": "GIRL"
+    },
+    {
+      "key": "attributes:MENS",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Mens/Tall 男装",
+      "labels": [
+        "Apparel Mens/Tall 男装"
+      ],
+      "api_path": "CS(MENS).V[]",
+      "api_paths": [
+        "CS(MENS).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F098"
+      ],
+      "code": "MENS"
+    },
+    {
+      "key": "attributes:WOMS",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Womens/Tall 女装",
+      "labels": [
+        "Apparel Womens/Tall 女装"
+      ],
+      "api_path": "CS(WOMS).V[]",
+      "api_paths": [
+        "CS(WOMS).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F099"
+      ],
+      "code": "WOMS"
+    },
+    {
+      "key": "attributes:YOUT",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Apparel Youth 青少年",
+      "labels": [
+        "Apparel Youth 青少年"
+      ],
+      "api_path": "CS(YOUT).V[]",
+      "api_paths": [
+        "CS(YOUT).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F100"
+      ],
+      "code": "YOUT"
+    },
+    {
+      "key": "attributes:SSNM",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Standard/Numbered 标准编号尺码",
+      "labels": [
+        "Standard/Numbered 标准编号尺码"
+      ],
+      "api_path": "CS(SSNM).V[]",
+      "api_paths": [
+        "CS(SSNM).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F101"
+      ],
+      "code": "SSNM"
+    },
+    {
+      "key": "attributes:SOTH",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Other/Custom Size 其他自定义尺寸",
+      "labels": [
+        "Other/Custom Size 其他自定义尺寸"
+      ],
+      "api_path": "CS(SOTH).V[]",
+      "api_paths": [
+        "CS(SOTH).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F102"
+      ],
+      "code": "SOTH"
+    },
+    {
+      "key": "attributes:MTRL",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Materials 标准材质 / Materials 显示别名 / Blended Materials 混纺材料1/2",
+      "labels": [
+        "Materials 标准材质",
+        "Materials 显示别名",
+        "Blended Materials 混纺材料1/2",
+        "Blended Materials 混纺百分比1/2"
+      ],
+      "api_path": "CS(MTRL).V[] + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(MTRL).V[] + CV[].SetCodeValueId",
+        "CS(MTRL).V[].Value / FormatValue",
+        "CS(MTRL)混纺子结构待确认",
+        "CS(MTRL)混纺百分比子字段待确认"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准多选",
+      "row_ids": [
+        "F103",
+        "F104",
+        "F105",
+        "F106"
+      ],
+      "code": "MTRL"
+    },
+    {
+      "key": "attributes:SHAP",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Shape 具体形状 / Any Shape / Custom Shape",
+      "labels": [
+        "Shape 具体形状",
+        "Any Shape / Custom Shape"
+      ],
+      "api_path": "CS(SHAP).V[] + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(SHAP).V[] + CV[].SetCodeValueId",
+        "CS(SHAP).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准多选",
+      "row_ids": [
+        "F107",
+        "F108"
+      ],
+      "code": "SHAP"
+    },
+    {
+      "key": "attributes:ITWT",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Item Weight 单件重量数值/单位",
+      "labels": [
+        "Item Weight 单件重量数值/单位"
+      ],
+      "api_path": "CS(ITWT).V[].Value[].{UnitValue,UnitOfMeasureCode}",
+      "api_paths": [
+        "CS(ITWT).V[].Value[].{UnitValue,UnitOfMeasureCode}"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础测量",
+      "row_ids": [
+        "F109"
+      ],
+      "code": "ITWT"
+    },
+    {
+      "key": "attributes:自定义CS及V",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Attributes Options 属性选项",
+      "labels": [
+        "Attributes Options 属性选项"
+      ],
+      "api_path": "自定义CS及V",
+      "api_paths": [
+        "自定义CS及V"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F110"
+      ]
+    },
+    {
+      "key": "attributes:ProductAssociations[]",
+      "module": "attributes",
+      "module_label": "Attributes 产品属性",
+      "label": "Related Products 关联商品",
+      "labels": [
+        "Related Products 关联商品"
+      ],
+      "api_path": "ProductAssociations[]",
+      "api_paths": [
+        "ProductAssociations[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F111"
+      ]
+    },
+    {
+      "key": "imprint:IMMD",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Imprinting Methods 印刷方式 / Imprint Method Name 印刷方式别名",
+      "labels": [
+        "Imprinting Methods 印刷方式",
+        "Imprint Method Name 印刷方式别名"
+      ],
+      "api_path": "CS(IMMD).V[] + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(IMMD).V[] + CV[].SetCodeValueId",
+        "CS(IMMD).V[].Value"
+      ],
+      "kind": "criteria",
+      "integration": "已接入基础多选",
+      "row_ids": [
+        "F112",
+        "F199"
+      ],
+      "code": "IMMD"
+    },
+    {
+      "key": "imprint:IsAvailableUnimprinted",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Unimprinted 可空白供应",
+      "labels": [
+        "Unimprinted 可空白供应"
+      ],
+      "api_path": "IsAvailableUnimprinted",
+      "api_paths": [
+        "IsAvailableUnimprinted"
+      ],
+      "kind": "scalar",
+      "integration": "已接入开关",
+      "row_ids": [
+        "F113"
+      ]
+    },
+    {
+      "key": "imprint:IsPersonalizationAvailable",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Personalization 开关",
+      "labels": [
+        "Personalization 开关"
+      ],
+      "api_path": "IsPersonalizationAvailable",
+      "api_paths": [
+        "IsPersonalizationAvailable"
+      ],
+      "kind": "scalar",
+      "integration": "已接入开关",
+      "row_ids": [
+        "F114"
+      ]
+    },
+    {
+      "key": "imprint:PERS",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Personalization 方式 / Personalization Method Name 个性化方式别名",
+      "labels": [
+        "Personalization 方式",
+        "Personalization Method Name 个性化方式别名"
+      ],
+      "api_path": "CS(PERS).V[]",
+      "api_paths": [
+        "CS(PERS).V[]",
+        "CS(PERS).V[].Value"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准多选；须明确启用个性化",
+      "row_ids": [
+        "F115",
+        "F200"
+      ],
+      "code": "PERS"
+    },
+    {
+      "key": "imprint:IMCL",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Imprint Colors Standard/Custom/PMS / Imprint Colors 具体颜色 / PMS Numbers",
+      "labels": [
+        "Imprint Colors Standard/Custom/PMS",
+        "Imprint Colors 具体颜色",
+        "PMS Numbers"
+      ],
+      "api_path": "CS(IMCL).V[].Value",
+      "api_paths": [
+        "CS(IMCL).V[].Value"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准/自定义/PMS Colors文字项",
+      "row_ids": [
+        "F116",
+        "F117",
+        "F118"
+      ],
+      "code": "IMCL"
+    },
+    {
+      "key": "imprint:FullColorProcessFlag",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Full Color Process 全彩",
+      "labels": [
+        "Full Color Process 全彩"
+      ],
+      "api_path": "FullColorProcessFlag",
+      "api_paths": [
+        "FullColorProcessFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F119"
+      ]
+    },
+    {
+      "key": "imprint:PRTM",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Production Time 单值工作日 / Production Time 起止范围 / Production Time 说明/多条周期",
+      "labels": [
+        "Production Time 单值工作日",
+        "Production Time 起止范围",
+        "Production Time 说明/多条周期"
+      ],
+      "api_path": "CS(PRTM).V[].Value[].UnitValue",
+      "api_paths": [
+        "CS(PRTM).V[].Value[].UnitValue",
+        "CS(PRTM).V[].CriteriaValueDetail"
+      ],
+      "kind": "criteria",
+      "integration": "已接入单值",
+      "row_ids": [
+        "F120",
+        "F121",
+        "F122"
+      ],
+      "code": "PRTM"
+    },
+    {
+      "key": "imprint:RushServiceFlag",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Rush 提供加急",
+      "labels": [
+        "Rush 提供加急"
+      ],
+      "api_path": "RushServiceFlag",
+      "api_paths": [
+        "RushServiceFlag"
+      ],
+      "kind": "boolean",
+      "integration": "已接入Yes/No",
+      "row_ids": [
+        "F123"
+      ]
+    },
+    {
+      "key": "imprint:RUSH",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Rush 加急天数 / Rush 加急说明",
+      "labels": [
+        "Rush 加急天数",
+        "Rush 加急说明"
+      ],
+      "api_path": "CS(RUSH).V[].Value[].UnitValue",
+      "api_paths": [
+        "CS(RUSH).V[].Value[].UnitValue",
+        "CS(RUSH).V[].CriteriaValueDetail"
+      ],
+      "kind": "criteria",
+      "integration": "已接入单值及范围",
+      "row_ids": [
+        "F124",
+        "F125"
+      ],
+      "code": "RUSH"
+    },
+    {
+      "key": "imprint:SameDayRushFlag",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Same Day 当日服务开关",
+      "labels": [
+        "Same Day 当日服务开关"
+      ],
+      "api_path": "SameDayRushFlag",
+      "api_paths": [
+        "SameDayRushFlag"
+      ],
+      "kind": "boolean",
+      "integration": "当前账号实测写Y回读U；上传回读会阻断",
+      "row_ids": [
+        "F126"
+      ]
+    },
+    {
+      "key": "imprint:SDRU",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Same Day 说明及服务子项",
+      "labels": [
+        "Same Day 说明及服务子项"
+      ],
+      "api_path": "CS(SDRU).V[].Value",
+      "api_paths": [
+        "CS(SDRU).V[].Value"
+      ],
+      "kind": "criteria",
+      "integration": "已接入单条说明；须启用当日服务",
+      "row_ids": [
+        "F127"
+      ],
+      "code": "SDRU"
+    },
+    {
+      "key": "imprint:IMSZ",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Imprint Size 印刷尺寸",
+      "labels": [
+        "Imprint Size 印刷尺寸"
+      ],
+      "api_path": "CS(IMSZ).V[].Value",
+      "api_paths": [
+        "CS(IMSZ).V[].Value"
+      ],
+      "kind": "criteria",
+      "integration": "已接入分号分隔多值；保留文字内逗号",
+      "row_ids": [
+        "F128"
+      ],
+      "code": "IMSZ"
+    },
+    {
+      "key": "imprint:IMLO",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Imprint Location 位置名称 / Imprint Location 自定义代码",
+      "labels": [
+        "Imprint Location 位置名称",
+        "Imprint Location 自定义代码"
+      ],
+      "api_path": "CS(IMLO).V[].Value",
+      "api_paths": [
+        "CS(IMLO).V[].Value",
+        "CS(IMLO).V[].CustomValueCode"
+      ],
+      "kind": "criteria",
+      "integration": "已接入最多20组位置；兼容旧模板列键",
+      "row_ids": [
+        "F129",
+        "F130"
+      ],
+      "code": "IMLO"
+    },
+    {
+      "key": "imprint:ADCL",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Additional Colors 额外颜色",
+      "labels": [
+        "Additional Colors 额外颜色"
+      ],
+      "api_path": "CS(ADCL).V[]",
+      "api_paths": [
+        "CS(ADCL).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F131"
+      ],
+      "code": "ADCL"
+    },
+    {
+      "key": "imprint:ADLN",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Additional Locations 额外位置",
+      "labels": [
+        "Additional Locations 额外位置"
+      ],
+      "api_path": "CS(ADLN).V[]",
+      "api_paths": [
+        "CS(ADLN).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F132"
+      ],
+      "code": "ADLN"
+    },
+    {
+      "key": "imprint:ARTW",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Artwork 服务选择 / Artwork 说明/免费属性 / Artwork Other 自定义服务说明",
+      "labels": [
+        "Artwork 服务选择",
+        "Artwork 说明/免费属性",
+        "Artwork Other 自定义服务说明"
+      ],
+      "api_path": "CS(ARTW).V[].Value + CV[].SetCodeValueId",
+      "api_paths": [
+        "CS(ARTW).V[].Value + CV[].SetCodeValueId",
+        "CS(ARTW).V[].CriteriaValueDetail",
+        "CS(ARTW).V[].CriteriaValueDetail候选"
+      ],
+      "kind": "criteria",
+      "integration": "已接入标准服务名称；旧数字/free编码仍待业务确认",
+      "row_ids": [
+        "F133",
+        "F134",
+        "F201"
+      ],
+      "code": "ARTW"
+    },
+    {
+      "key": "imprint:专用上传接口待确认",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Artwork Templates PDF文件",
+      "labels": [
+        "Artwork Templates PDF文件"
+      ],
+      "api_path": "专用上传接口待确认",
+      "api_paths": [
+        "专用上传接口待确认"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F135"
+      ]
+    },
+    {
+      "key": "imprint:ProductArtworkTemplates[]",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Artwork Templates URL",
+      "labels": [
+        "Artwork Templates URL"
+      ],
+      "api_path": "ProductArtworkTemplates[]",
+      "api_paths": [
+        "ProductArtworkTemplates[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F136"
+      ]
+    },
+    {
+      "key": "imprint:SMPL",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Product Sample 产品样品 / Spec Sample 规格样品",
+      "labels": [
+        "Product Sample 产品样品",
+        "Spec Sample 规格样品"
+      ],
+      "api_path": "CS(SMPL).V[]",
+      "api_paths": [
+        "CS(SMPL).V[]"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F137",
+        "F138"
+      ],
+      "code": "SMPL"
+    },
+    {
+      "key": "imprint:IMOP",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Imprint Options 自定义印刷选项",
+      "labels": [
+        "Imprint Options 自定义印刷选项"
+      ],
+      "api_path": "CS(IMOP).V[]及组设置",
+      "api_paths": [
+        "CS(IMOP).V[]及组设置"
+      ],
+      "kind": "criteria",
+      "integration": "未接入",
+      "row_ids": [
+        "F139"
+      ],
+      "code": "IMOP"
+    },
+    {
+      "key": "imprint:AdditionalImprintInfo",
+      "module": "imprint",
+      "module_label": "Imprinting 印刷定制",
+      "label": "Additional Imprint Information",
+      "labels": [
+        "Additional Imprint Information"
+      ],
+      "api_path": "AdditionalImprintInfo",
+      "api_paths": [
+        "AdditionalImprintInfo"
+      ],
+      "kind": "scalar",
+      "integration": "已接入",
+      "row_ids": [
+        "F140"
+      ]
+    },
+    {
+      "key": "pricing:IsOrderLessThanMinimumAllowed",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Less Than Minimum 接受小额订单",
+      "labels": [
+        "Less Than Minimum 接受小额订单"
+      ],
+      "api_path": "IsOrderLessThanMinimumAllowed",
+      "api_paths": [
+        "IsOrderLessThanMinimumAllowed"
+      ],
+      "kind": "scalar",
+      "integration": "已接入开关；收费未接入",
+      "row_ids": [
+        "F141"
+      ]
+    },
+    {
+      "key": "pricing:AlwaysFreeSetup",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Always Free Setup 永久免版费",
+      "labels": [
+        "Always Free Setup 永久免版费"
+      ],
+      "api_path": "AlwaysFreeSetup",
+      "api_paths": [
+        "AlwaysFreeSetup"
+      ],
+      "kind": "scalar",
+      "integration": "已接入开关",
+      "row_ids": [
+        "F142"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].Prices[].ListPrice / NetCost",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Price Type List/Net",
+      "labels": [
+        "Price Type List/Net"
+      ],
+      "api_path": "PriceGrids[].Prices[].ListPrice / NetCost",
+      "api_paths": [
+        "PriceGrids[].Prices[].ListPrice / NetCost"
+      ],
+      "kind": "pricing",
+      "integration": "已接入基础换算",
+      "row_ids": [
+        "F143"
+      ]
+    },
+    {
+      "key": "pricing:Prices[].CurrencyCode 与 ProductCurrencies[]",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Currency 币种",
+      "labels": [
+        "Currency 币种"
+      ],
+      "api_path": "Prices[].CurrencyCode 与 ProductCurrencies[]",
+      "api_paths": [
+        "Prices[].CurrencyCode 与 ProductCurrencies[]"
+      ],
+      "kind": "scalar",
+      "integration": "部分：仅USD；未写完整多币种集合",
+      "row_ids": [
+        "F144"
+      ],
+      "dict_name": "currency"
+    },
+    {
+      "key": "pricing:PriceConfirmationDate",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Confirmed Through",
+      "labels": [
+        "Confirmed Through"
+      ],
+      "api_path": "PriceConfirmationDate",
+      "api_paths": [
+        "PriceConfirmationDate"
+      ],
+      "kind": "scalar",
+      "integration": "已接入日期",
+      "row_ids": [
+        "F145"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[]",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Base Price 基础网格",
+      "labels": [
+        "Base Price 基础网格"
+      ],
+      "api_path": "PriceGrids[]",
+      "api_paths": [
+        "PriceGrids[]"
+      ],
+      "kind": "pricing",
+      "integration": "已接入单基础网格",
+      "row_ids": [
+        "F146"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[]及PricingItems[]",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Multi Price Grid 多网格",
+      "labels": [
+        "Multi Price Grid 多网格"
+      ],
+      "api_path": "PriceGrids[]及PricingItems[]",
+      "api_paths": [
+        "PriceGrids[]及PricingItems[]"
+      ],
+      "kind": "pricing",
+      "integration": "未接入",
+      "row_ids": [
+        "F147"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].Description",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Grid Name 网格名称 / Upcharge 费用名称",
+      "labels": [
+        "Grid Name 网格名称",
+        "Upcharge 费用名称"
+      ],
+      "api_path": "PriceGrids[].Description",
+      "api_paths": [
+        "PriceGrids[].Description"
+      ],
+      "kind": "pricing",
+      "integration": "未接入；当前Description为空",
+      "row_ids": [
+        "F148",
+        "F159"
+      ]
+    },
+    {
+      "key": "pricing:ProductNumbers及网格关联候选",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Grid Product Number 网格编号",
+      "labels": [
+        "Grid Product Number 网格编号"
+      ],
+      "api_path": "ProductNumbers及网格关联候选",
+      "api_paths": [
+        "ProductNumbers及网格关联候选"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F149"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].Prices[].Quantity",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Quantity 每档数量",
+      "labels": [
+        "Quantity 每档数量"
+      ],
+      "api_path": "PriceGrids[].Prices[].Quantity",
+      "api_paths": [
+        "PriceGrids[].Prices[].Quantity"
+      ],
+      "kind": "pricing",
+      "integration": "已接入20档；当前int转换需补边界验证",
+      "row_ids": [
+        "F150"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].Prices[].ListPrice",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "List Price 每档售价",
+      "labels": [
+        "List Price 每档售价"
+      ],
+      "api_path": "PriceGrids[].Prices[].ListPrice",
+      "api_paths": [
+        "PriceGrids[].Prices[].ListPrice"
+      ],
+      "kind": "pricing",
+      "integration": "已接入基础价格",
+      "row_ids": [
+        "F151"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].Prices[].NetCost",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Net Cost 每档净价",
+      "labels": [
+        "Net Cost 每档净价"
+      ],
+      "api_path": "PriceGrids[].Prices[].NetCost",
+      "api_paths": [
+        "PriceGrids[].Prices[].NetCost"
+      ],
+      "kind": "pricing",
+      "integration": "已接入基础价格",
+      "row_ids": [
+        "F152"
+      ]
+    },
+    {
+      "key": "pricing:Prices[].DiscountRate.IndustryDiscountCode / DiscountPercent",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Discount Code 折扣码",
+      "labels": [
+        "Discount Code 折扣码"
+      ],
+      "api_path": "Prices[].DiscountRate.IndustryDiscountCode / DiscountPercent",
+      "api_paths": [
+        "Prices[].DiscountRate.IndustryDiscountCode / DiscountPercent"
+      ],
+      "kind": "scalar",
+      "integration": "部分：一个代码应用全部档位",
+      "row_ids": [
+        "F153"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].IsQUR及Prices[].IsQUR",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "QUR 询价",
+      "labels": [
+        "QUR 询价"
+      ],
+      "api_path": "PriceGrids[].IsQUR及Prices[].IsQUR",
+      "api_paths": [
+        "PriceGrids[].IsQUR及Prices[].IsQUR"
+      ],
+      "kind": "pricing",
+      "integration": "未接入；当前固定false",
+      "row_ids": [
+        "F154"
+      ]
+    },
+    {
+      "key": "pricing:Prices[].PriceUnit",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Units Sold 标准销售单位",
+      "labels": [
+        "Units Sold 标准销售单位"
+      ],
+      "api_path": "Prices[].PriceUnit",
+      "api_paths": [
+        "Prices[].PriceUnit"
+      ],
+      "kind": "scalar",
+      "integration": "已接入标准单位选择；空白兼容Piece",
+      "row_ids": [
+        "F155"
+      ],
+      "dict_name": "price_unit"
+    },
+    {
+      "key": "pricing:Prices[].PriceUnitName",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Units Sold 自定义单位名称",
+      "labels": [
+        "Units Sold 自定义单位名称"
+      ],
+      "api_path": "Prices[].PriceUnitName",
+      "api_paths": [
+        "Prices[].PriceUnitName"
+      ],
+      "kind": "scalar",
+      "integration": "已接入；长度60检查",
+      "row_ids": [
+        "F156"
+      ],
+      "dict_name": "price_unit"
+    },
+    {
+      "key": "pricing:Prices[].ItemsPerUnit",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Items per Unit 每单位件数",
+      "labels": [
+        "Items per Unit 每单位件数"
+      ],
+      "api_path": "Prices[].ItemsPerUnit",
+      "api_paths": [
+        "Prices[].ItemsPerUnit"
+      ],
+      "kind": "scalar",
+      "integration": "已接入正整数；默认使用字典值或1",
+      "row_ids": [
+        "F157"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].PriceIncludes",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Price Includes 价格包含",
+      "labels": [
+        "Price Includes 价格包含"
+      ],
+      "api_path": "PriceGrids[].PriceIncludes",
+      "api_paths": [
+        "PriceGrids[].PriceIncludes"
+      ],
+      "kind": "pricing",
+      "integration": "已接入单网格",
+      "row_ids": [
+        "F158"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].PriceGridSubTypeCode",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Upcharge 费用类型",
+      "labels": [
+        "Upcharge 费用类型"
+      ],
+      "api_path": "PriceGrids[].PriceGridSubTypeCode",
+      "api_paths": [
+        "PriceGrids[].PriceGridSubTypeCode"
+      ],
+      "kind": "pricing",
+      "integration": "已接入当前字典类型",
+      "row_ids": [
+        "F160"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].UsageLevelCode",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Upcharge 使用层级",
+      "labels": [
+        "Upcharge 使用层级"
+      ],
+      "api_path": "PriceGrids[].UsageLevelCode",
+      "api_paths": [
+        "PriceGrids[].UsageLevelCode"
+      ],
+      "kind": "pricing",
+      "integration": "部分：当前简单收费固定NONE",
+      "row_ids": [
+        "F161"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].RequiredFlag",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Upcharge 必选标记",
+      "labels": [
+        "Upcharge 必选标记"
+      ],
+      "api_path": "PriceGrids[].RequiredFlag",
+      "api_paths": [
+        "PriceGrids[].RequiredFlag"
+      ],
+      "kind": "pricing",
+      "integration": "部分：按费用字典IsRequired设置；无用户覆盖列",
+      "row_ids": [
+        "F162"
+      ]
+    },
+    {
+      "key": "pricing:非基础PriceGrids[].Prices[]",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Upcharge 数量/金额/折扣/币种",
+      "labels": [
+        "Upcharge 数量/金额/折扣/币种"
+      ],
+      "api_path": "非基础PriceGrids[].Prices[]",
+      "api_paths": [
+        "非基础PriceGrids[].Prices[]"
+      ],
+      "kind": "pricing",
+      "integration": "部分：已接入单档和明确数量多档，USD；数量范围、QUR和多币种未接入",
+      "row_ids": [
+        "F163"
+      ]
+    },
+    {
+      "key": "pricing:PriceGrids[].PricingItems[].CriteriaSetValueId",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Upcharge 关联属性值",
+      "labels": [
+        "Upcharge 关联属性值"
+      ],
+      "api_path": "PriceGrids[].PricingItems[].CriteriaSetValueId",
+      "api_paths": [
+        "PriceGrids[].PricingItems[].CriteriaSetValueId"
+      ],
+      "kind": "pricing",
+      "integration": "已接入单属性唯一匹配；二次保存使用本商品回读ID",
+      "row_ids": [
+        "F164"
+      ]
+    },
+    {
+      "key": "pricing:多个非基础PriceGrids[]与PricingItems[]",
+      "module": "pricing",
+      "module_label": "Pricing 价格",
+      "label": "Upcharge 分别建网格",
+      "labels": [
+        "Upcharge 分别建网格"
+      ],
+      "api_path": "多个非基础PriceGrids[]与PricingItems[]",
+      "api_paths": [
+        "多个非基础PriceGrids[]与PricingItems[]"
+      ],
+      "kind": "pricing",
+      "integration": "未接入",
+      "row_ids": [
+        "F165"
+      ]
+    },
+    {
+      "key": "media:POST import/product_image",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Product Images 图片文件",
+      "labels": [
+        "Product Images 图片文件"
+      ],
+      "api_path": "POST import/product_image",
+      "api_paths": [
+        "POST import/product_image"
+      ],
+      "kind": "media",
+      "integration": "已接入；按Number目录匹配",
+      "row_ids": [
+        "F166"
+      ]
+    },
+    {
+      "key": "media:PUT ProductMedia",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Main Image 主图 / Image Order 图片顺序",
+      "labels": [
+        "Main Image 主图",
+        "Image Order 图片顺序"
+      ],
+      "api_path": "PUT ProductMedia",
+      "api_paths": [
+        "PUT ProductMedia"
+      ],
+      "kind": "media",
+      "integration": "已接入；PUT后GET检查唯一主图",
+      "row_ids": [
+        "F167",
+        "F168"
+      ]
+    },
+    {
+      "key": "media:POST ProductMedia/AssociateImagesToProduct",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Associate from Library 图库关联",
+      "labels": [
+        "Associate from Library 图库关联"
+      ],
+      "api_path": "POST ProductMedia/AssociateImagesToProduct",
+      "api_paths": [
+        "POST ProductMedia/AssociateImagesToProduct"
+      ],
+      "kind": "media",
+      "integration": "未接入",
+      "row_ids": [
+        "F169"
+      ]
+    },
+    {
+      "key": "media:删除关联接口/请求体待确认",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Remove Image 图片解除关联",
+      "labels": [
+        "Remove Image 图片解除关联"
+      ],
+      "api_path": "删除关联接口/请求体待确认",
+      "api_paths": [
+        "删除关联接口/请求体待确认"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F170"
+      ]
+    },
+    {
+      "key": "media:POST media/BulkAddTagsToImages",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Image View Tags 视角标签",
+      "labels": [
+        "Image View Tags 视角标签"
+      ],
+      "api_path": "POST media/BulkAddTagsToImages",
+      "api_paths": [
+        "POST media/BulkAddTagsToImages"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F171"
+      ]
+    },
+    {
+      "key": "media:同媒体标签接口",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Image Type Tags 类型标签",
+      "labels": [
+        "Image Type Tags 类型标签"
+      ],
+      "api_path": "同媒体标签接口",
+      "api_paths": [
+        "同媒体标签接口"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F172"
+      ]
+    },
+    {
+      "key": "media:媒体属性标签请求体待确认",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Criteria Tags 图片属性关联",
+      "labels": [
+        "Criteria Tags 图片属性关联"
+      ],
+      "api_path": "媒体属性标签请求体待确认",
+      "api_paths": [
+        "媒体属性标签请求体待确认"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F173"
+      ]
+    },
+    {
+      "key": "media:POST productvideos/AssociateProductsToVideo",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Product Video 选择已有视频 / Video Associated Products 关联商品",
+      "labels": [
+        "Product Video 选择已有视频",
+        "Video Associated Products 关联商品"
+      ],
+      "api_path": "POST productvideos/AssociateProductsToVideo",
+      "api_paths": [
+        "POST productvideos/AssociateProductsToVideo"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F174",
+        "F206"
+      ]
+    },
+    {
+      "key": "media:POST productvideos/SaveVideo",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Product Video 新建视频记录 / Video Name 视频名称",
+      "labels": [
+        "Product Video 新建视频记录",
+        "Video Name 视频名称"
+      ],
+      "api_path": "POST productvideos/SaveVideo",
+      "api_paths": [
+        "POST productvideos/SaveVideo"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F175",
+        "F202"
+      ]
+    },
+    {
+      "key": "media:蒙版/虚拟样品接口待确认",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Virtual Sample / Mask Region",
+      "labels": [
+        "Virtual Sample / Mask Region"
+      ],
+      "api_path": "蒙版/虚拟样品接口待确认",
+      "api_paths": [
+        "蒙版/虚拟样品接口待确认"
+      ],
+      "kind": "scalar",
+      "integration": "未接入；不开放普通Excel字段",
+      "row_ids": [
+        "F176"
+      ]
+    },
+    {
+      "key": "sku:ProductRelationSkus[].CriteriaSetValuePathSkus[]",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "SKU 第1/第2属性选择",
+      "labels": [
+        "SKU 第1/第2属性选择"
+      ],
+      "api_path": "ProductRelationSkus[].CriteriaSetValuePathSkus[]",
+      "api_paths": [
+        "ProductRelationSkus[].CriteriaSetValuePathSkus[]"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F177"
+      ]
+    },
+    {
+      "key": "sku:ProductRelationSkus[].SKU",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "Variant SKU 组合SKU",
+      "labels": [
+        "Variant SKU 组合SKU"
+      ],
+      "api_path": "ProductRelationSkus[].SKU",
+      "api_paths": [
+        "ProductRelationSkus[].SKU"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F178"
+      ]
+    },
+    {
+      "key": "sku:ProductRelationSkus[].InventoryLink",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "Inventory Link 库存链接",
+      "labels": [
+        "Inventory Link 库存链接"
+      ],
+      "api_path": "ProductRelationSkus[].InventoryLink",
+      "api_paths": [
+        "ProductRelationSkus[].InventoryLink"
+      ],
+      "kind": "sku",
+      "integration": "未接入；仅显示账号权限",
+      "row_ids": [
+        "F179"
+      ]
+    },
+    {
+      "key": "sku:组合SKU与WHOS属性值路径",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "SKU Warehouses 仓库分配",
+      "labels": [
+        "SKU Warehouses 仓库分配"
+      ],
+      "api_path": "组合SKU与WHOS属性值路径",
+      "api_paths": [
+        "组合SKU与WHOS属性值路径"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F180"
+      ]
+    },
+    {
+      "key": "sku:ProductRelationSkus[].HazmatFlag",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "SKU Hazmat 危险品",
+      "labels": [
+        "SKU Hazmat 危险品"
+      ],
+      "api_path": "ProductRelationSkus[].HazmatFlag",
+      "api_paths": [
+        "ProductRelationSkus[].HazmatFlag"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F181"
+      ]
+    },
+    {
+      "key": "sku:ProductRelationSkus[].CloseOutFlag",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "SKU Close Out 清仓",
+      "labels": [
+        "SKU Close Out 清仓"
+      ],
+      "api_path": "ProductRelationSkus[].CloseOutFlag",
+      "api_paths": [
+        "ProductRelationSkus[].CloseOutFlag"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F182"
+      ]
+    },
+    {
+      "key": "sku:ProductRelationSkus[].InventoryStatusCode",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "Inventory Status 库存状态（模型字段）",
+      "labels": [
+        "Inventory Status 库存状态（模型字段）"
+      ],
+      "api_path": "ProductRelationSkus[].InventoryStatusCode",
+      "api_paths": [
+        "ProductRelationSkus[].InventoryStatusCode"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F183"
+      ],
+      "dict_name": "inventory_status"
+    },
+    {
+      "key": "sku:ProductRelationSkus[].InventoryQty",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "Inventory Quantity 库存数量（模型字段）",
+      "labels": [
+        "Inventory Quantity 库存数量（模型字段）"
+      ],
+      "api_path": "ProductRelationSkus[].InventoryQty",
+      "api_paths": [
+        "ProductRelationSkus[].InventoryQty"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F184"
+      ]
+    },
+    {
+      "key": "sku:ProductLevelSku、ProductRelationSkus及关联集合",
+      "module": "sku",
+      "module_label": "SKU 属性组合编号",
+      "label": "Product-level / Variant模式切换",
+      "labels": [
+        "Product-level / Variant模式切换"
+      ],
+      "api_path": "ProductLevelSku、ProductRelationSkus及关联集合",
+      "api_paths": [
+        "ProductLevelSku、ProductRelationSkus及关联集合"
+      ],
+      "kind": "sku",
+      "integration": "未接入",
+      "row_ids": [
+        "F185"
+      ]
+    },
+    {
+      "key": "availability:Relationships[].ParentCriteriaSetId / CriteriaSetRelationships[]",
+      "module": "availability",
+      "module_label": "Availability 可订购组合",
+      "label": "第1属性/关联属性选择",
+      "labels": [
+        "第1属性/关联属性选择"
+      ],
+      "api_path": "Relationships[].ParentCriteriaSetId / CriteriaSetRelationships[]",
+      "api_paths": [
+        "Relationships[].ParentCriteriaSetId / CriteriaSetRelationships[]"
+      ],
+      "kind": "availability",
+      "integration": "未接入",
+      "row_ids": [
+        "F186"
+      ]
+    },
+    {
+      "key": "availability:Relationships[].CriteriaSetValuePaths[]",
+      "module": "availability",
+      "module_label": "Availability 可订购组合",
+      "label": "组合属性值",
+      "labels": [
+        "组合属性值"
+      ],
+      "api_path": "Relationships[].CriteriaSetValuePaths[]",
+      "api_paths": [
+        "Relationships[].CriteriaSetValuePaths[]"
+      ],
+      "kind": "availability",
+      "integration": "未接入",
+      "row_ids": [
+        "F187"
+      ]
+    },
+    {
+      "key": "availability:Relationships及路径集合的增删语义待确认",
+      "module": "availability",
+      "module_label": "Availability 可订购组合",
+      "label": "Available 可订购开关",
+      "labels": [
+        "Available 可订购开关"
+      ],
+      "api_path": "Relationships及路径集合的增删语义待确认",
+      "api_paths": [
+        "Relationships及路径集合的增删语义待确认"
+      ],
+      "kind": "availability",
+      "integration": "未接入",
+      "row_ids": [
+        "F188"
+      ]
+    },
+    {
+      "key": "summary:IsProductNumberBreakout / ProductNumbers[]关联",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Product Number 第1/第2属性选择",
+      "labels": [
+        "Product Number 第1/第2属性选择"
+      ],
+      "api_path": "IsProductNumberBreakout / ProductNumbers[]关联",
+      "api_paths": [
+        "IsProductNumberBreakout / ProductNumbers[]关联"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F189"
+      ]
+    },
+    {
+      "key": "summary:ProductNumbers[]",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "组合 Product Number",
+      "labels": [
+        "组合 Product Number"
+      ],
+      "api_path": "ProductNumbers[]",
+      "api_paths": [
+        "ProductNumbers[]"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F190"
+      ]
+    },
+    {
+      "key": "summary:GET Product/{id} 各已有字段",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Summary 展示",
+      "labels": [
+        "Summary 展示"
+      ],
+      "api_path": "GET Product/{id} 各已有字段",
+      "api_paths": [
+        "GET Product/{id} 各已有字段"
+      ],
+      "kind": "scalar",
+      "integration": "未接入完整汇总；有本地商品检查页",
+      "row_ids": [
+        "F191"
+      ]
+    },
+    {
+      "key": "summary:POST Product",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Save 保存",
+      "labels": [
+        "Save 保存"
+      ],
+      "api_path": "POST Product",
+      "api_paths": [
+        "POST Product"
+      ],
+      "kind": "scalar",
+      "integration": "已接入逐字段回读检查；值不一致阻止后续上传/发布",
+      "row_ids": [
+        "F192"
+      ]
+    },
+    {
+      "key": "summary:POST ProductCommand/validate",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Validate 校验",
+      "labels": [
+        "Validate 校验"
+      ],
+      "api_path": "POST ProductCommand/validate",
+      "api_paths": [
+        "POST ProductCommand/validate"
+      ],
+      "kind": "scalar",
+      "integration": "已接入调用",
+      "row_ids": [
+        "F193"
+      ]
+    },
+    {
+      "key": "summary:POST ProductCommand/publish",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Make Active 发布",
+      "labels": [
+        "Make Active 发布"
+      ],
+      "api_path": "POST ProductCommand/publish",
+      "api_paths": [
+        "POST ProductCommand/publish"
+      ],
+      "kind": "scalar",
+      "integration": "已接入即时发布；逐字段一致性待补",
+      "row_ids": [
+        "F194"
+      ]
+    },
+    {
+      "key": "summary:publish的effectiveDate",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Scheduled Publish 定时发布",
+      "labels": [
+        "Scheduled Publish 定时发布"
+      ],
+      "api_path": "publish的effectiveDate",
+      "api_paths": [
+        "publish的effectiveDate"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F195"
+      ]
+    },
+    {
+      "key": "summary:POST ProductCommand/unpublish/?product_id",
+      "module": "summary",
+      "module_label": "Summary 汇总与操作",
+      "label": "Unpublish 取消发布",
+      "labels": [
+        "Unpublish 取消发布"
+      ],
+      "api_path": "POST ProductCommand/unpublish/?product_id",
+      "api_paths": [
+        "POST ProductCommand/unpublish/?product_id"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F196"
+      ]
+    },
+    {
+      "key": "media:SaveVideo模型mediaTypeCode",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Video Type 视频类型",
+      "labels": [
+        "Video Type 视频类型"
+      ],
+      "api_path": "SaveVideo模型mediaTypeCode",
+      "api_paths": [
+        "SaveVideo模型mediaTypeCode"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F203"
+      ]
+    },
+    {
+      "key": "media:SaveVideo模型url",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Video URL 视频链接",
+      "labels": [
+        "Video URL 视频链接"
+      ],
+      "api_path": "SaveVideo模型url",
+      "api_paths": [
+        "SaveVideo模型url"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F204"
+      ]
+    },
+    {
+      "key": "media:SaveVideo模型description",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Video Description 视频说明",
+      "labels": [
+        "Video Description 视频说明"
+      ],
+      "api_path": "SaveVideo模型description",
+      "api_paths": [
+        "SaveVideo模型description"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F205"
+      ]
+    },
+    {
+      "key": "media:前端currentMediaVsFlag",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Virtual Sample Status 虚拟样品状态",
+      "labels": [
+        "Virtual Sample Status 虚拟样品状态"
+      ],
+      "api_path": "前端currentMediaVsFlag",
+      "api_paths": [
+        "前端currentMediaVsFlag"
+      ],
+      "kind": "boolean",
+      "integration": "未接入",
+      "row_ids": [
+        "F207"
+      ]
+    },
+    {
+      "key": "media:区域模型name",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Mask Region Name 蒙版区域名称",
+      "labels": [
+        "Mask Region Name 蒙版区域名称"
+      ],
+      "api_path": "区域模型name",
+      "api_paths": [
+        "区域模型name"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F208"
+      ]
+    },
+    {
+      "key": "media:区域模型selectedMaskLocation",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Mask Location 蒙版位置",
+      "labels": [
+        "Mask Location 蒙版位置"
+      ],
+      "api_path": "区域模型selectedMaskLocation",
+      "api_paths": [
+        "区域模型selectedMaskLocation"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F209"
+      ]
+    },
+    {
+      "key": "media:区域模型width",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Mask Width 蒙版宽度",
+      "labels": [
+        "Mask Width 蒙版宽度"
+      ],
+      "api_path": "区域模型width",
+      "api_paths": [
+        "区域模型width"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F210"
+      ]
+    },
+    {
+      "key": "media:区域模型height",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Mask Height 蒙版高度",
+      "labels": [
+        "Mask Height 蒙版高度"
+      ],
+      "api_path": "区域模型height",
+      "api_paths": [
+        "区域模型height"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F211"
+      ]
+    },
+    {
+      "key": "media:canvas对象几何及持久化请求待追踪",
+      "module": "media",
+      "module_label": "Media 图片与视频",
+      "label": "Mask Canvas 区域绘制/位置",
+      "labels": [
+        "Mask Canvas 区域绘制/位置"
+      ],
+      "api_path": "canvas对象几何及持久化请求待追踪",
+      "api_paths": [
+        "canvas对象几何及持久化请求待追踪"
+      ],
+      "kind": "scalar",
+      "integration": "未接入",
+      "row_ids": [
+        "F212"
+      ]
+    }
+  ],
+  "criteria": {
+    "SABR": {
+      "key": "attributes:SABR",
+      "module": "attributes",
+      "label": "Size-Apparel-Bra Sizes",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 1,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SANS": {
+      "key": "attributes:SANS",
+      "module": "attributes",
+      "label": "Apparel-Neck/Sleeve",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 2,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SAHU": {
+      "key": "attributes:SAHU",
+      "module": "attributes",
+      "label": "Apparel-Hosiery/Uniform (A,AB)",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 3,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SAIT": {
+      "key": "attributes:SAIT",
+      "module": "attributes",
+      "label": "Apparel-Infant/Toddler (3 Months, 2T)",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 4,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SAWI": {
+      "key": "attributes:SAWI",
+      "module": "attributes",
+      "label": "Apparel-Waist/Inseam",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 5,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "CAPS": {
+      "key": "attributes:CAPS",
+      "module": "attributes",
+      "label": "SIZE Capacity",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 6,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "DIMS": {
+      "key": "attributes:DIMS",
+      "module": "attributes",
+      "label": "SIZE - Dimension",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 7,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SSNM": {
+      "key": "attributes:SSNM",
+      "module": "attributes",
+      "label": "Standard & Numbered",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 8,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SVWT": {
+      "key": "attributes:SVWT",
+      "module": "attributes",
+      "label": "Size-Volume/Weight",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 9,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SOTH": {
+      "key": "attributes:SOTH",
+      "module": "attributes",
+      "label": "Size-Other",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": 10,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SMPL": {
+      "key": "imprint:SMPL",
+      "module": "imprint",
+      "label": "Samples",
+      "criteria_type": "IMPR",
+      "criteria_type_label": "Imprint",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SMCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "TDNM": {
+      "key": "basic_details:TDNM",
+      "module": "basic_details",
+      "label": "Trade Name",
+      "criteria_type": "TDNM",
+      "criteria_type_label": "Trade Name",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "THEM": {
+      "key": "basic_details:THEM",
+      "module": "basic_details",
+      "label": "Theme",
+      "criteria_type": "THEM",
+      "criteria_type_label": "Theme",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "SHWT": {
+      "key": "basic_details:SHWT",
+      "module": "basic_details",
+      "label": "Shipping Weight",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "IMSZ": {
+      "key": "imprint:IMSZ",
+      "module": "imprint",
+      "label": "Imprint Size",
+      "criteria_type": "IMSZ",
+      "criteria_type_label": "Imprint Size & Location",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "ISCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "PRTM": {
+      "key": "imprint:PRTM",
+      "module": "imprint",
+      "label": "Production Time",
+      "criteria_type": "PRTM",
+      "criteria_type_label": "Production Time",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "OTCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SDRU": {
+      "key": "imprint:SDRU",
+      "module": "imprint",
+      "label": "Same Day Service",
+      "criteria_type": "PRTM",
+      "criteria_type_label": "Production Time",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "OTCH",
+      "is_flag": true,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SHAP": {
+      "key": "attributes:SHAP",
+      "module": "attributes",
+      "label": "Shape",
+      "criteria_type": "SHAP",
+      "criteria_type_label": "Shape",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SHCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": true,
+      "product_number_assignment": true
+    },
+    "LMIN": {
+      "key": "pricing:LMIN",
+      "module": "pricing",
+      "label": "Less than Minimum",
+      "criteria_type": "LMIN",
+      "criteria_type_label": "Less than Minimum",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "LMCH",
+      "is_flag": true,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "MTRL": {
+      "key": "attributes:MTRL",
+      "module": "attributes",
+      "label": "Material",
+      "criteria_type": "MTRL",
+      "criteria_type_label": "Material",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "MTCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "PCKG": {
+      "key": "basic_details:PCKG",
+      "module": "basic_details",
+      "label": "Packaging",
+      "criteria_type": "PCKG",
+      "criteria_type_label": "Packaging",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "PGCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "ADCL": {
+      "key": "imprint:ADCL",
+      "module": "imprint",
+      "label": "Additional Colors",
+      "criteria_type": "IMPR",
+      "criteria_type_label": "Imprint",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "COCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "ADLN": {
+      "key": "imprint:ADLN",
+      "module": "imprint",
+      "label": "Additional Location",
+      "criteria_type": "IMPR",
+      "criteria_type_label": "Imprint",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "LOCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "BOYS": {
+      "key": "attributes:BOYS",
+      "module": "attributes",
+      "label": "Apparel-Boys",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "GIRL": {
+      "key": "attributes:GIRL",
+      "module": "attributes",
+      "label": "Apparel-Girls",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "MENS": {
+      "key": "attributes:MENS",
+      "module": "attributes",
+      "label": "Apparel-Mens/Tall",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "WOMS": {
+      "key": "attributes:WOMS",
+      "module": "attributes",
+      "label": "Apparel-Womens/Tall",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "YOUT": {
+      "key": "attributes:YOUT",
+      "module": "attributes",
+      "label": "Apparel-Youth",
+      "criteria_type": "SIZE",
+      "criteria_type_label": "Size",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SZCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "ARTW": {
+      "key": "imprint:ARTW",
+      "module": "imprint",
+      "label": "Artwork & Proofs",
+      "criteria_type": "IMPR",
+      "criteria_type_label": "Imprint",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "ARCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "ASMB": {
+      "key": "basic_details:ASMB",
+      "module": "basic_details",
+      "label": "Assembled In",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "BTRY": {
+      "key": "basic_details:BTRY",
+      "module": "basic_details",
+      "label": "Battery Information",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "BTCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "CARR": {
+      "key": "basic_details:CARR",
+      "module": "basic_details",
+      "label": "Carrier",
+      "criteria_type": "SHIP",
+      "criteria_type_label": "Shipping",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "CACH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "PRCL": {
+      "key": "attributes:PRCL",
+      "module": "attributes",
+      "label": "Color",
+      "criteria_type": "COLR",
+      "criteria_type_label": "Color",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "PCCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": true,
+      "product_number_assignment": true
+    },
+    "ORGN": {
+      "key": "basic_details:ORGN",
+      "module": "basic_details",
+      "label": "Country of Origin",
+      "criteria_type": "ORGN",
+      "criteria_type_label": "Origin",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "ORCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "DECR": {
+      "key": "basic_details:DECR",
+      "module": "basic_details",
+      "label": "Decorated In",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "EVEN": {
+      "key": "basic_details:EVEN",
+      "module": "basic_details",
+      "label": "Event",
+      "criteria_type": "EVEN",
+      "criteria_type_label": "Event",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "FOBP": {
+      "key": "basic_details:FOBP",
+      "module": "basic_details",
+      "label": "FOB/Shipping Point",
+      "criteria_type": "FOBP",
+      "criteria_type_label": "Fob Point",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "FOCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "IMCL": {
+      "key": "imprint:IMCL",
+      "module": "imprint",
+      "label": "Imprint Color",
+      "criteria_type": "COLR",
+      "criteria_type_label": "Color",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "ICCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "IMLO": {
+      "key": "imprint:IMLO",
+      "module": "imprint",
+      "label": "Imprint Location",
+      "criteria_type": "IMSZ",
+      "criteria_type_label": "Imprint Size & Location",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "ISLO",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "IMMD": {
+      "key": "imprint:IMMD",
+      "module": "imprint",
+      "label": "Imprint Method",
+      "criteria_type": "IMMD",
+      "criteria_type_label": " Method",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "IMCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "IMOP": {
+      "key": "imprint:IMOP",
+      "module": "imprint",
+      "label": "Imprint Option",
+      "criteria_type": "IMPR",
+      "criteria_type_label": "Imprint",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "IOCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "ITWT": {
+      "key": "attributes:ITWT",
+      "module": "attributes",
+      "label": "Item Weight",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "PERS": {
+      "key": "imprint:PERS",
+      "module": "imprint",
+      "label": "Personalization",
+      "criteria_type": "IMPR",
+      "criteria_type_label": "Imprint",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "PECH",
+      "is_flag": true,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "PROP": {
+      "key": "basic_details:PROP",
+      "module": "basic_details",
+      "label": "Product Option",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "PROP",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": true,
+      "allow_availability": true,
+      "media_assignment": true,
+      "product_number_assignment": true
+    },
+    "RUSH": {
+      "key": "imprint:RUSH",
+      "module": "imprint",
+      "label": "Rush Time",
+      "criteria_type": "PRTM",
+      "criteria_type_label": "Production Time",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "RHCH",
+      "is_flag": true,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": true
+    },
+    "SDIM": {
+      "key": "basic_details:SDIM",
+      "module": "basic_details",
+      "label": "Shipping Dimensions",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "SHES": {
+      "key": "basic_details:SHES",
+      "module": "basic_details",
+      "label": "Shipping Estimate",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "SHOP": {
+      "key": "basic_details:SHOP",
+      "module": "basic_details",
+      "label": "Shipping Option",
+      "criteria_type": "SHIP",
+      "criteria_type_label": "Shipping",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "SPCH",
+      "is_flag": false,
+      "allow_base_price": true,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": true,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "SIND": {
+      "key": "basic_details:SIND",
+      "module": "basic_details",
+      "label": "Shop Industry",
+      "criteria_type": "SIND",
+      "criteria_type_label": "Shop Industry",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "WHOS": {
+      "key": "basic_details:WHOS",
+      "module": "basic_details",
+      "label": "Warehouse",
+      "criteria_type": "SHIP",
+      "criteria_type_label": "Shipping",
+      "display_sequence": null,
+      "default_price_grid_sub_type": null,
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": false,
+      "allow_sku": true,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    },
+    "WARR": {
+      "key": "basic_details:WARR",
+      "module": "basic_details",
+      "label": "Warranty Information",
+      "criteria_type": "PROD",
+      "criteria_type_label": "Product Option",
+      "display_sequence": null,
+      "default_price_grid_sub_type": "WRCH",
+      "is_flag": false,
+      "allow_base_price": false,
+      "allow_upcharge": true,
+      "allow_sku": false,
+      "allow_availability": false,
+      "media_assignment": false,
+      "product_number_assignment": false
+    }
+  }
+}

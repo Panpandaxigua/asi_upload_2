@@ -7,7 +7,7 @@
 本目录已与 Windows 主版本代码同步，包含以下新功能：
 
 - 「产品选项」页：统一控制 Distributor Only View、New Product、SEO、Close Out、Product Confirmed、Prop 65、Unimprinted 等勾选项。
-- 「自动更新选填字段」按钮：登录 ASI 后只读抓取动态字段和候选值（`asi_field_sync.py`）。
+- 「自动更新选填字段」按钮：登录 ASI 后通过 ASI 接口（`criteria_list` + 各 `lookup/*` 字典）只读读取字段定义与候选值，接口不可用时自动回退页面抓取（`asi_api_fields.py` / `asi_field_sync.py`）。
 - 材质别名（Material Custom Name）支持，找不到材质时回退到 Other。
 - 价格档位支持 8 档（Q1–Q8 / P1–P8）。
 - Windows 上密码使用 DPAPI 加密保存；macOS 无 DPAPI，密码为明文保存，行为不变。

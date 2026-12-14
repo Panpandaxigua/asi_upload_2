@@ -14,9 +14,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-DEFAULT_ASI_ID = "65991"
-DEFAULT_USERNAME = "info@llncustom.us"
-DEFAULT_PASSWORD = "Lln147258369!!"
 DEFAULT_EXCEL_PATH = Path(__file__).with_name("ASI表格.xlsx")
 
 
@@ -42,18 +39,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--asi-id",
-        default=os.getenv("ASI_ID", DEFAULT_ASI_ID),
-        help="ASI number. Can also be set with ASI_ID.",
+        default=os.getenv("ASI_ID", ""),
+        help="ASI number. Required; can also be set with the ASI_ID environment variable.",
     )
     parser.add_argument(
         "--username",
-        default=os.getenv("ASI_USERNAME", DEFAULT_USERNAME),
-        help="ASI login username. Can also be set with ASI_USERNAME.",
+        default=os.getenv("ASI_USERNAME", ""),
+        help="ASI login username. Required; can also be set with ASI_USERNAME.",
     )
     parser.add_argument(
         "--password",
-        default=os.getenv("ASI_PASSWORD", DEFAULT_PASSWORD),
-        help="ASI login password. Can also be set with ASI_PASSWORD.",
+        default=os.getenv("ASI_PASSWORD", ""),
+        help="ASI login password. Required; can also be set with ASI_PASSWORD.",
     )
     parser.add_argument(
         "--distributor-only-view",
@@ -96,11 +93,11 @@ def validate_config(config: UploadConfig) -> list[str]:
     if config.image_root_path and not config.image_root_path.exists():
         errors.append(f"Image root directory does not exist: {config.image_root_path}")
     if not config.asi_id:
-        errors.append("ASI ID is empty.")
+        errors.append("ASI 号为空：请加 --asi-id <你的ASI号> 或设置环境变量 ASI_ID（不提供任何内置默认值）。")
     if not config.username:
-        errors.append("Username is empty.")
+        errors.append("账号为空：请加 --username 你的账号 或设置环境变量 ASI_USERNAME。")
     if not config.password:
-        errors.append("Password is empty.")
+        errors.append("密码为空：请加 --password 你的密码 或设置环境变量 ASI_PASSWORD。")
     return errors
 
 

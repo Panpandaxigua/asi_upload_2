@@ -1,4 +1,4 @@
-﻿"""
+"""
 ASI Product Upload - 工具函数库
 参考 sagemember/tools.py 架构，适配 ASI 平台 (Knockout.js SPA)
 """
@@ -915,6 +915,72 @@ def _eval_max_items_rule(row, columns, max_val):
     return errors
 
 
+def _alias_target(options_key, value):
+    """命中了「旧名→新名」别名表就返回新名，否则返回空串。"""
+    try:
+        from asi_value_aliases import resolve
+    except Exception:
+        return ""
+    try:
+        return resolve(options_key, value)
+    except Exception:
+        return ""
+
+
+def _retired_reason(options_data, options_key, value):
+    """值与已退役/已删除的候选值同名时，给出带改名提示的说明。"""
+    retired = (options_data.get("retired_options") or {}).get(options_key) or []
+    target = _norm_match(value)
+    for item in retired:
+        if _norm_match(item) == target:
+            try:
+                from asi_value_aliases import hint
+            except Exception:
+                return "该项已从 ASI 下线，请改用现有可选项"
+            return hint(options_key, value) or "该项已从 ASI 下线，请改用现有可选项"
+    return _removed_value(options_key, value)
+
+
+def _removed_value(options_key, value):
+    """ASI 彻底删掉、没有同一个 Code 可回落的取值（硬编码在 asi_value_aliases 里）。"""
+    try:
+        from asi_value_aliases import removed_hint
+    except Exception:
+        return ""
+    return removed_hint(options_key, value)
+
+
+def _option_error(col, value, sug, retired):
+    """拼一条能看懂的错误：下线/改名优先，有接近项才提接近项。"""
+    reason = retired or "不在可选项中"
+    if sug and sug != "无":
+        return f"{col}: '{value}' {reason}（接近的可选项: {sug}）"
+    return f"{col}: '{value}' {reason}"
+
+
+_NOTIFIED_LEGACY: set = set()
+
+
+def _note_legacy_value(options_key, value):
+    """值目前仍在候选里、但其实是 ASI 改过名的旧文案：提示一次，不拦上传。
+
+    这种情况只会出现在「字段更新还没跑」的老缓存上：候选里新旧混着，预检只能放行，
+    真正建品时靠 asi_bot._match_product_type 的别名兜底。
+    """
+    new_name = _alias_target(options_key, value)
+    if not new_name:
+        return
+    marker = (options_key, _norm_match(value))
+    if marker in _NOTIFIED_LEGACY:
+        return
+    _NOTIFIED_LEGACY.add(marker)
+    logger.info(
+        f"候选值提示：{options_key} 里还有 ASI 已改名的旧文案 '{value}'"
+        f"（现行名称 '{new_name}'）；本次上传会自动映射，"
+        f"建议点一次「自动更新选填字段」把旧值清掉。"
+    )
+
+
 def _eval_in_options_rule(row, columns, options_key, options_data, is_multi=False):
     """Validate values against a reference options list."""
     errors = []
@@ -943,13 +1009,32 @@ def _eval_in_options_rule(row, columns, options_key, options_data, is_multi=Fals
                 else _split_commas(val)
             )
             for item in items:
-                if _norm_match(item) not in option_set:
-                    sug = _fuzzy_suggest(item, option_set)
-                    errors.append(f"{col}: '{item}' 不在可选项中 (接近: {sug})")
+                if _norm_match(item) in option_set:
+                    removed = _removed_value(options_key, item)
+                    if removed:
+                        errors.append(_option_error(col, item, "", removed))
+                        continue
+                    _note_legacy_value(options_key, item)
+                    continue
+                if _alias_target(options_key, item):
+                    # 旧名有对应新名：上传时会按别名落到同一个 Code，校验不拦。
+                    continue
+                sug = _fuzzy_suggest(item, option_set)
+                retired = _retired_reason(options_data, options_key, item)
+                errors.append(_option_error(col, item, sug, retired))
         else:
-            if _norm_match(val) not in option_set:
-                sug = _fuzzy_suggest(val, option_set)
-                errors.append(f"{col}: '{val}' 不在可选项中 (接近: {sug})")
+            if _norm_match(val) in option_set:
+                removed = _removed_value(options_key, val)
+                if removed:
+                    errors.append(_option_error(col, val, "", removed))
+                    continue
+                _note_legacy_value(options_key, val)
+                continue
+            if _alias_target(options_key, val):
+                continue
+            sug = _fuzzy_suggest(val, option_set)
+            retired = _retired_reason(options_data, options_key, val)
+            errors.append(_option_error(col, val, sug, retired))
     return errors
 
 
