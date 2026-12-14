@@ -42,6 +42,24 @@ jobs:
       - name: Build app
         run: uv run --locked pyinstaller asi_upload_mac.spec --clean --noconfirm
 
+      - name: Verify bundled resources
+        run: |
+          APP_PATH="$(find dist -maxdepth 1 -name '*.app' -print -quit)"
+          if [ -z "$APP_PATH" ]; then
+            echo "No .app bundle found in dist/"
+            exit 1
+          fi
+          for f in asi_field_catalog.json; do
+            if ! find "$APP_PATH" -name "$f" -print -quit | grep -q .; then
+              echo "缺少打包资源: $f"
+              exit 1
+            fi
+          done
+          echo "--- 关键数据文件 ---"
+          find "$APP_PATH" -name 'asi_field_catalog.json' -exec ls -l {} \;
+          echo "--- 可执行文件架构 ---"
+          file "$APP_PATH/Contents/MacOS/"* || true
+
       - name: Zip app bundle
         run: |
           APP_PATH="$(find dist -maxdepth 1 -name '*.app' -print -quit)"
