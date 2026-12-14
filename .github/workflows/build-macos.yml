@@ -7,6 +7,11 @@ on:
       - "mac_version/**"
       - ".github/workflows/build-macos.yml"
 
+# 同一分支只保留一个构建，后触发的排队等待而不是取消前面的 run
+concurrency:
+  group: build-macos-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build ASI macOS app

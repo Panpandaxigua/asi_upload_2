@@ -118,3 +118,31 @@ macOS 版本会把配置和许可证保存到用户目录下：
 ```
 
 这和 Windows 版本的 `%LOCALAPPDATA%` 保存位置不同，但不影响激活程序生成激活码。
+
+## 7. 字段定义来源（ASI 接口）
+
+「更新字段」不再依赖页面抓取，而是登录后直接请求站点的字段定义接口：
+
+- `GET /api/api/lookup/criteria_list` —— 每个填单字段的编码、名称、必填、控件类型
+- `GET /api/api/lookup/<lookup>` —— 下拉框（product type、material、color 等）的候选值
+
+结果写入本地目录文件（schema v2，附加 `field_registry_changes`）：
+
+```text
+~/Library/Application Support/ASIProductUpload/Client/asi_field_registry.json
+```
+
+基线目录 `asi_field_catalog.json` 随 App 一起打包，接口临时不可用时用基线保证程序仍可运作。
+接口不可用时会自动回退到原来的页面抓取，并在「更新字段」的完成提示里注明来源是「页面抓取（接口不可用）」。
+
+站点改过名的选项值会被自动记住（`asi_value_aliases.py` + 同目录 `asi_value_aliases.json`），上传时按新名字匹配；
+已经下线的选项值会在预检查里直接给出「该选项已下线」的原因，而不是报「不在候选范围」。
+
+## 8. 构建产物
+
+GitHub Actions（`.github/workflows/build-macos.yml`）在 `mac_version/` 有改动时自动构建：
+
+- 工件名：`ASI-product-upload-macOS`
+- 文件：`ASI-product-upload-macOS.zip`（内含 `ASI产品上传助手.app`）
+
+需要重新打包时，在仓库 Actions 页面选择 `Build macOS App` → `Run workflow`。
